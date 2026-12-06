@@ -1,0 +1,10 @@
+{
+  "name": "dont-mind-friend-circle",
+  "version": "3.0.0",
+  "description": "Don't Mind Friend Circle (Est. 2005) \u2014 Bilingual Organization Portal with Admin Control Panel",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve -s .",
+    "start": "npx serve -s ."
+  }
+}

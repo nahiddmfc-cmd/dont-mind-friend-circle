@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don't Mind Friend Circle — Est. 2005</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    /* Theme: Updated Modern */
+    body.theme-modern {
+      background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #fce7f3 100%);
+      color: #1e293b;
+      min-height: 100vh;
+    }
+    .theme-modern .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 35px -10px rgba(79, 70, 229, 0.14);
+    }
+    .theme-modern .nav-bar {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .theme-modern .accent-btn {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+    }
+    .theme-modern .accent-btn:hover {
+      filter: brightness(1.08);
+    }
+    .theme-modern .section-badge {
+      background: #eef2ff;
+      color: #4338ca;
+    }
+
+    /* Theme: Classic Portal */
+    body.theme-classic {
+      background: #0f172a;
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+    .theme-classic .glass-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .theme-classic .nav-bar {
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #334155;
+    }
+    .theme-classic .accent-btn {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+    }
+    .theme-classic .accent-btn:hover {
+      filter: brightness(1.1);
+    }
+    .theme-classic .section-badge {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+    .theme-classic .muted-text { color: #94a3b8 !important; }
+    .theme-classic .surface-soft { background: #0f172a !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+    .theme-classic input, .theme-classic select, .theme-classic textarea {
+      background: #0f172a;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    .theme-classic table thead { background: #0f172a; color: #94a3b8; }
+    .theme-classic table tbody tr { border-color: #334155; }
+    .theme-classic table tbody tr:hover { background: rgba(51, 65, 85, 0.45); }
+
+    /* Print styles */
+    @media print {
+      body * { visibility: hidden !important; }
+      .print-target, .print-target * { visibility: visible !important; }
+      .print-target {
+        position: fixed !important;
+        left: 0; top: 0; width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 20px !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="theme-modern antialiased">
+
+  <!-- TOP NAVIGATION -->
+  <header class="nav-bar sticky top-0 z-40 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-3 min-w-0">
+        <div id="navLogoWrap" class="w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center accent-btn font-extrabold text-sm shrink-0 shadow">
+          DM
+        </div>
+        <div class="truncate">
+          <div id="navOrgName" class="font-extrabold text-base sm:text-lg leading-tight truncate">Don't Mind Friend Circle</div>
+          <div id="navEst" class="text-[11px] font-semibold opacity-75">Est. 2005</div>
+        </div>
+      </a>
+
+      <nav id="desktopNav" class="hidden lg:flex items-center gap-5 text-sm font-semibold"></nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="langToggleBtn" onclick="toggleLang()" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-indigo-300/60 hover:bg-indigo-500/10 transition">
+          বাংলা
+        </button>
+        <button id="adminNavBtn" onclick="openAdminEntry()" class="accent-btn px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition flex items-center gap-1.5">
+          <span id="adminBtnLabel">Admin Login</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="glass-card rounded-3xl overflow-hidden relative">
+      <div class="relative h-72 sm:h-96 w-full overflow-hidden">
+        <img id="heroCoverImg" src="" alt="Cover" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/45 to-slate-900/20"></div>
+        <div class="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 text-white">
+          <span id="heroEstBadge" class="inline-flex items-center gap-2 w-fit px-3.5 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-bold tracking-wide mb-3">
+            Est. 2005
+          </span>
+          <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Don't Mind Friend Circle
+          </h1>
+          <p id="heroTagline" class="mt-2 text-sm sm:text-lg text-slate-200 max-w-2xl">
+            Connecting Hearts, Creating Memories Since 2005
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="#members" id="heroBtnMembers" class="accent-btn px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg">Explore Members</a>
+            <a href="#gallery" id="heroBtnGallery" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-white/20 hover:bg-white/30 backdrop-blur text-white transition">Event Gallery</a>
+            <a href="#contact" id="heroBtnContact" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-white/15 hover:bg-white/25 backdrop-blur text-white transition">Contact Us</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Bar -->
+      <div id="statsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 sm:p-6"></div>
+    </section>
+
+    <!-- UPCOMING EVENTS & CALENDAR -->
+    <section id="events" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="section-badge px-3 py-1 rounded-full text-xs font-bold" data-i18n="eventsBadge">Events & Schedule</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2" data-i18n="eventsTitle">Upcoming Events</h2>
+        </div>
+        <div id="countdownBox" class="glass-card px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-3"></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 id="calMonthTitle" class="font-extrabold text-base"></h3>
+            <div class="flex gap-1">
+              <button onclick="shiftCalendar(-1)" class="px-2.5 py-1 rounded-lg surface-soft border text-xs font-bold">&lt;</button>
+              <button onclick="shiftCalendar(1)" class="px-2.5 py-1 rounded-lg surface-soft border text-xs font-bold">&gt;</button>
+            </div>
+          </div>
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+        </div>
+        <div id="eventsList" class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- EVENT PHOTO GALLERY -->
+    <section id="gallery" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="section-badge px-3 py-1 rounded-full text-xs font-bold" data-i18n="galleryBadge">Memories</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2" data-i18n="galleryTitle">Event Photo Gallery</h2>
+        </div>
+        <div id="galleryCategoryTabs" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- MEMBER PROFILES -->
+    <section id="members" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="section-badge px-3 py-1 rounded-full text-xs font-bold" data-i18n="membersBadge">Our Family</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2" data-i18n="membersTitle">Organization Members</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input id="memberSearchInput" oninput="renderMembers()" type="text" placeholder="Search member..." class="px-3.5 py-2 rounded-xl border text-sm w-48 sm:w-56" />
+          <select id="memberBloodFilter" onchange="renderMembers()" class="px-3 py-2 rounded-xl border text-sm">
+            <option value="ALL">All Blood Groups</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </div>
+      </div>
+      <div id="membersGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- MEMBER DATA SHEET -->
+    <section id="datasheet" class="space-y-4">
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="section-badge px-3 py-1 rounded-full text-xs font-bold" data-i18n="sheetBadge">Directory</span>
+            <h2 class="text-2xl font-extrabold mt-1.5" data-i18n="sheetTitle">Member Data Sheet</h2>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button onclick="printSection('datasheetPrintArea')" class="px-4 py-2 rounded-xl surface-soft border text-xs font-bold" data-i18n="printSheet">Print Sheet</button>
+            <button onclick="exportMembersCSV()" class="accent-btn px-4 py-2 rounded-xl text-xs font-bold shadow" data-i18n="exportCSV">Export CSV</button>
+          </div>
+        </div>
+        <div id="datasheetPrintArea" class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b">
+                <th class="py-3 px-3 cursor-pointer" onclick="sortSheet('id')" data-i18n="colId">ID</th>
+                <th class="py-3 px-3 cursor-pointer" onclick="sortSheet('name')" data-i18n="colName">Name</th>
+                <th class="py-3 px-3 cursor-pointer" onclick="sortSheet('role')" data-i18n="colRole">Designation</th>
+                <th class="py-3 px-3 cursor-pointer" onclick="sortSheet('blood')" data-i18n="colBlood">Blood</th>
+                <th class="py-3 px-3" data-i18n="colPhone">Phone</th>
+                <th class="py-3 px-3" data-i18n="colEmail">Email</th>
+                <th class="py-3 px-3 cursor-pointer" onclick="sortSheet('joined')" data-i18n="colJoined">Joined</th>
+              </tr>
+            </thead>
+            <tbody id="datasheetBody" class="divide-y"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTICE BOARD -->
+    <section id="notices" class="space-y-5">
+      <div>
+        <span class="section-badge px-3 py-1 rounded-full text-xs font-bold" data-i18n="noticesBadge">Announcements</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-2" data-i18n="noticesTitle">Notice Board</h2>
+      </div>
+      <div id="noticesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- FUNDS / TREASURY -->
+    <section id="funds" class="space-y-5">
+      <div>
+        <span class="section-badge px-3 py-1 rounded-full text-xs font-bold" data-i18n="fundsBadge">Transparency</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-2" data-i18n="fundsTitle">Organization Fund & Treasury</h2>
+      </div>
+      <div id="fundSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      <div class="glass-card rounded-3xl p-5 overflow-x-auto">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b">
+              <th class="py-2.5 px-3" data-i18n="colDate">Date</th>
+              <th class="py-2.5 px-3" data-i18n="colDesc">Description</th>
+              <th class="py-2.5 px-3" data-i18n="colType">Type</th>
+              <th class="py-2.5 px-3 text-right" data-i18n="colAmount">Amount (BDT)</th>
+            </tr>
+          </thead>
+          <tbody id="fundsTableBody" class="divide-y"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONTACT US & ADDRESS -->
+    <section id="contact" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+        <div>
+          <span class="section-badge px-3 py-1 rounded-full text-xs font-bold" data-i18n="contactBadge">Reach Out</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2" data-i18n="contactTitle">Contact & Address</h2>
+          <p class="muted-text text-sm mt-2 opacity-80" data-i18n="contactSub">Have a question, event idea, or want to join our circle? Reach out to us anytime.</p>
+        </div>
+        <div id="addressCardInfo" class="space-y-3 text-sm"></div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <h3 class="text-xl font-extrabold mb-4" data-i18n="sendMsgTitle">Send Us a Message</h3>
+        <form id="contactForm" onsubmit="submitContactForm(event)" class="space-y-3.5">
+          <input id="cName" required type="text" class="w-full px-4 py-2.5 rounded-xl border text-sm" data-i18n-placeholder="phName" placeholder="Your Name" />
+          <input id="cPhone" required type="text" class="w-full px-4 py-2.5 rounded-xl border text-sm" data-i18n-placeholder="phPhone" placeholder="Phone or Email" />
+          <textarea id="cMsg" required rows="4" class="w-full px-4 py-2.5 rounded-xl border text-sm" data-i18n-placeholder="phMsg" placeholder="Write your message..."></textarea>
+          <button type="submit" class="accent-btn w-full py-3 rounded-xl font-bold text-sm shadow" data-i18n="btnSendMsg">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-12 border-t border-slate-300/40 py-6 text-center text-xs opacity-80">
+    <div id="footerText"></div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-4xl w-full bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-700">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-slate-800 text-white">
+        <div>
+          <div id="lbTitle" class="font-bold text-sm"></div>
+          <div id="lbMeta" class="text-xs text-slate-400"></div>
+        </div>
+        <div class="flex gap-2">
+          <a id="lbDownload" download="photo.jpg" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Download</a>
+          <button onclick="closeModal('lightboxModal')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">✕</button>
+        </div>
+      </div>
+      <div class="bg-black flex items-center justify-center max-h-[75vh]">
+        <img id="lbImg" src="" alt="" class="max-h-[75vh] object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL MEMBER ID CARD MODAL -->
+  <div id="idCardModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white text-slate-900 rounded-3xl overflow-hidden shadow-2xl">
+      <div id="idCardPrintArea" class="p-6">
+        <div class="rounded-2xl overflow-hidden border-2 border-indigo-600 shadow-lg">
+          <div class="bg-gradient-to-r from-indigo-700 to-purple-700 text-white p-4 flex items-center justify-between">
+            <div>
+              <div id="idOrgName" class="font-extrabold text-base leading-tight"></div>
+              <div id="idOrgEst" class="text-[11px] opacity-90"></div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase" data-i18n="memberIdLabel">Member ID</span>
+          </div>
+          <div class="p-5 flex flex-col items-center text-center bg-white">
+            <img id="idPhoto" src="" class="w-24 h-24 rounded-full object-cover border-4 border-indigo-100 shadow" />
+            <h3 id="idName" class="mt-3 text-lg font-extrabold text-slate-900"></h3>
+            <p id="idRole" class="text-xs font-bold text-indigo-600"></p>
+            <div class="mt-4 w-full grid grid-cols-2 gap-2 text-left text-xs bg-slate-50 p-3 rounded-xl border">
+              <div><span class="text-slate-400 block" data-i18n="colId">ID</span><strong id="idCode"></strong></div>
+              <div><span class="text-slate-400 block" data-i18n="colBlood">Blood</span><strong id="idBlood" class="text-rose-600"></strong></div>
+              <div><span class="text-slate-400 block" data-i18n="colPhone">Phone</span><strong id="idPhone"></strong></div>
+              <div><span class="text-slate-400 block" data-i18n="colJoined">Joined</span><strong id="idJoined"></strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 pb-5 flex justify-end gap-2 no-print">
+        <button onclick="printSection('idCardPrintArea')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold" data-i18n="printIdCard">Print ID Card</button>
+        <button onclick="closeModal('idCardModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold" data-i18n="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card max-w-sm w-full rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold" data-i18n="adminLoginTitle">Admin Login</h3>
+        <button onclick="closeModal('adminLoginModal')" class="text-sm font-bold opacity-70 hover:opacity-100">✕</button>
+      </div>
+      <p class="text-xs opacity-75" data-i18n="adminLoginHint">Default Username: admin | Password: 1234</p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <input id="loginUser" required type="text" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" placeholder="Username" value="admin" />
+        <input id="loginPass" required type="password" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" placeholder="Password" />
+        <div id="loginError" class="text-xs text-rose-500 font-bold hidden"></div>
+        <button type="submit" class="accent-btn w-full py-2.5 rounded-xl font-bold text-sm" data-i18n="btnLogin">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8-TAB ADMIN CONTROL PANEL MODAL -->
+  <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="glass-card w-full max-w-6xl max-h-[92vh] rounded-3xl flex flex-col overflow-hidden">
+      <!-- Admin Header -->
+      <div class="px-5 py-4 border-b border-slate-300/30 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-extrabold" data-i18n="adminPanelTitle">Admin Control Panel</h3>
+          <p class="text-xs opacity-75" data-i18n="adminPanelSub">Toggle visibility ON/OFF, switch themes, and add/edit/delete all content</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="adminLogout()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold" data-i18n="btnLogout">Logout</button>
+          <button onclick="closeModal('adminPanelModal')" class="px-3.5 py-1.5 rounded-xl surface-soft border text-xs font-bold" data-i18n="closeBtn">Close</button>
+        </div>
+      </div>
+
+      <!-- 8 Admin Tabs -->
+      <div id="adminTabBar" class="px-5 py-2.5 border-b border-slate-300/30 flex flex-wrap gap-1.5 text-xs font-bold"></div>
+
+      <!-- Admin Tab Content -->
+      <div id="adminTabContent" class="p-5 overflow-y-auto flex-1 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-slate-700"></div>
+
+<script>
+/* ============================
+   INDEXEDDB PERSISTENCE LAYER
+   ============================ */
+const DB_NAME = 'DMFC_Portal_DB_v3';
+const DB_STORE = 'stateStore';
+const DB_KEY = 'portalState';
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveStateToDB(data) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, 'readwrite');
+    tx.objectStore(DB_STORE).put(data, DB_KEY);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function loadStateFromDB() {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, 'readonly');
+    const req = tx.objectStore(DB_STORE).get(DB_KEY);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+/* ============================
+   SVG PLACEHOLDERS (ZERO BROKEN IMAGES)
+   ============================ */
+function makeAvatarSVG(initials, bg1, bg2) {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${bg1}'/><stop offset='100%' stop-color='${bg2}'/></linearGradient></defs><rect width='240' height='240' fill='url(#g)'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-size='84' font-weight='800'>${initials}</text></svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+function makeCoverSVG(title, c1, c2) {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${c1}'/><stop offset='100%' stop-color='${c2}'/></linearGradient></defs><rect width='1200' height='600' fill='url(#g)'/><circle cx='180' cy='120' r='140' fill='white' fill-opacity='0.08'/><circle cx='1020' cy='480' r='200' fill='white' fill-opacity='0.08'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='white' fill-opacity='0.22' font-family='sans-serif' font-size='56' font-weight='800'>${title}</text></svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+/* ============================
+   DEFAULT STATE
+   ============================ */
+const DEFAULT_STATE = {
+  lang: 'en',
+  theme: 'modern', // 'modern' | 'classic'
+  adminCreds: { user: 'admin', pass: '1234' },
+  visibility: {
+    events: true,
+    gallery: true,
+    members: true,
+    datasheet: true,
+    notices: true,
+    funds: true,
+    contact: true
+  },
+  branding: {
+    nameEn: "Don't Mind Friend Circle",
+    nameBn: "ডোন্ট মাইন্ড ফ্রেন্ড সার্কেল",
+    taglineEn: "Connecting Hearts, Creating Memories & Standing Together Since 2005",
+    taglineBn: "২০০৫ সাল থেকে বন্ধুত্ব, ভালোবাসা ও মানবতার বন্ধনে একসাথে পথচলা",
+    estYear: "2005",
+    logo: "",
+    cover: makeCoverSVG("DON'T MIND FRIEND CIRCLE • EST. 2005", "#312e81", "#7c3aed"),
+    addressEn: "House 14, Road 5, Mohammadpur, Dhaka-1207, Bangladesh",
+    addressBn: "বাড়ি ১৪, রোড ৫, মোহাম্মদপুর, ঢাকা-১২০৭, বাংলাদেশ",
+    phone: "+880 1711-000000",
+    email: "contact@dmfc2005.org",
+    facebook: "fb.com/DontMindFriendCircle"
+  },
+  members: [
+    { id: "DMFC-001", nameEn: "Tariqul Islam", nameBn: "তারিকুল ইসলাম", roleEn: "President", roleBn: "সভাপতি", blood: "B+", phone: "01711-112233", email: "tariq@dmfc2005.org", joined: "2005", photo: makeAvatarSVG("TI", "#4f46e5", "#7c3aed") },
+    { id: "DMFC-002", nameEn: "Rakib Hasan", nameBn: "রাকিব হাসান", roleEn: "General Secretary", roleBn: "সাধারণ সম্পাদক", blood: "O+", phone: "01812-223344", email: "rakib@dmfc2005.org", joined: "2005", photo: makeAvatarSVG("RH", "#059669", "#10b981") },
+    { id: "DMFC-003", nameEn: "Mahmudul Karim", nameBn: "মাহমুদুল করিম", roleEn: "Treasurer", roleBn: "কোষাধ্যক্ষ", blood: "A+", phone: "01913-334455", email: "mahmud@dmfc2005.org", joined: "2006", photo: makeAvatarSVG("MK", "#d97706", "#f59e0b") },
+    { id: "DMFC-004", nameEn: "Sadia Afrin", nameBn: "সাদিয়া আফরিন", roleEn: "Event Coordinator", roleBn: "ইভেন্ট কো-অর্ডিনেটর", blood: "AB+", phone: "01614-445566", email: "sadia@dmfc2005.org", joined: "2008", photo: makeAvatarSVG("SA", "#db2777", "#ec4899") }
+  ],
+  gallery: [
+    { id: "G1", titleEn: "20th Annual Anniversary Celebration", titleBn: "২০তম বার্ষিক প্রতিষ্ঠাবার্ষিকী উদযাপন", category: "Annual Anniversary", date: "2026-01-15", url: makeCoverSVG("ANNUAL ANNIVERSARY", "#7c3aed", "#ec4899") },
+    { id: "G2", titleEn: "Cox's Bazar Annual Tour", titleBn: "কক্সবাজার বার্ষিক ট্যুর", category: "Annual Tour", date: "2026-02-20", url: makeCoverSVG("ANNUAL TOUR", "#0284c7", "#38bdf8") },
+    { id: "G3", titleEn: "Grand Iftar Mahfil", titleBn: "গ্র্যান্ড ইফতার মাহফিল", category: "Iftar Mahfil", date: "2026-03-22", url: makeCoverSVG("IFTAR MAHFIL", "#059669", "#34d399") },
+    { id: "G4", titleEn: "Winter Blanket Distribution", titleBn: "শীতবস্ত্র বিতরণ কর্মসূচি", category: "Charity & Relief", date: "2025-12-28", url: makeCoverSVG("CHARITY & RELIEF", "#ea580c", "#fb923c") }
+  ],
+  events: [
+    { id: "E1", titleEn: "21st Annual Anniversary Gala", titleBn: "২১তম বার্ষিক প্রতিষ্ঠাবার্ষিকী অনুষ্ঠান", date: "2026-12-25", time: "06:00 PM", venueEn: "Dhaka Club Lawn", venueBn: "ঢাকা ক্লাব লন", descEn: "Grand reunion dinner, cake cutting & cultural night for all members.", descBn: "সকল সদস্যদের নিয়ে গ্র্যান্ড রিইউনিয়ন ডিনার, কেক কাটা ও সাংস্কৃতিক সন্ধ্যা।" },
+    { id: "E2", titleEn: "Monthly Executive Adda", titleBn: "মাসিক কার্যনির্বাহী আড্ডা", date: "2026-12-15", time: "07:30 PM", venueEn: "Mohammadpur Community Hub", venueBn: "মোহাম্মদপুর কমিউনিটি হাব", descEn: "Planning discussion for winter charity drive and anniversary budget.", descBn: "শীতবস্ত্র বিতরণ ও প্রতিষ্ঠাবার্ষিকীর বাজেট নিয়ে আলোচনা সভা।" }
+  ],
+  notices: [
+    { id: "N1", titleEn: "Annual Subscription Reminder", titleBn: "বার্ষিক চাঁদা পরিশোধের অনুরোধ", date: "2026-12-01", priority: "urgent", contentEn: "All members are requested to clear their annual contribution before Dec 20.", contentBn: "সকল সদস্যকে আগামী ২০ ডিসেম্বরের মধ্যে বার্ষিক চাঁদা পরিশোধ করার জন্য অনুরোধ করা হলো।" },
+    { id: "N2", titleEn: "Photo Submission for Anniversary Magazine", titleBn: "প্রতিষ্ঠাবার্ষিকী স্মরণিকার জন্য ছবি আহ্বান", date: "2026-11-28", priority: "normal", contentEn: "Send your favorite group memories from 2005–2026 to the Event Coordinator.", contentBn: "২০০৫–২০২৬ সালের প্রিয় গ্রুপ ছবিগুলো ইভেন্ট কো-অর্ডিনেটরের কাছে পাঠান।" }
+  ],
+  funds: [
+    { id: "F1", date: "2026-11-05", descEn: "Monthly Member Contributions", descBn: "মাসিক সদস্য চাঁদা সংগ্রহ", type: "income", amount: 45000 },
+    { id: "F2", date: "2026-11-18", descEn: "Anniversary Venue Advance", descBn: "প্রতিষ্ঠাবার্ষিকী ভেন্যু অগ্রিম", type: "expense", amount: 15000 },
+    { id: "F3", date: "2026-12-02", descEn: "Sponsor Contribution", descBn: "স্পনসর অনুদান", type: "income", amount: 25000 }
+  ],
+  messages: []
+};
+
+/* ============================
+   I18N DICTIONARY (100% EN / BN)
+   ============================ */
+const I18N = {
+  en: {
+    estPrefix: "Est.",
+    navHome: "Home", navEvents: "Events", navGallery: "Gallery", navMembers: "Members",
+    navSheet: "Data Sheet", navNotices: "Notices", navFunds: "Funds", navContact: "Contact",
+    adminLogin: "Admin Login", adminPanel: "Admin Panel",
+    heroBtnMembers: "Explore Members", heroBtnGallery: "Event Gallery", heroBtnContact: "Contact Us",
+    statMembers: "Total Members", statPhotos: "Gallery Photos", statEvents: "Upcoming Events", statFund: "Current Fund",
+    eventsBadge: "Events & Schedule", eventsTitle: "Upcoming Events", nextEventIn: "Next Event In", days: "d", hrs: "h", mins: "m",
+    galleryBadge: "Memories", galleryTitle: "Event Photo Gallery", catAll: "All",
+    catAnniversary: "Annual Anniversary", catTour: "Annual Tour", catIftar: "Iftar Mahfil", catCharity: "Charity & Relief", catSports: "Sports & Hangout",
+    membersBadge: "Our Family", membersTitle: "Organization Members", allBlood: "All Blood Groups", searchMember: "Search member...",
+    viewIdCard: "View ID Card", memberIdLabel: "Member ID", printIdCard: "Print ID Card", closeBtn: "Close",
+    sheetBadge: "Directory", sheetTitle: "Member Data Sheet", printSheet: "Print Sheet", exportCSV: "Export CSV",
+    colId: "ID", colName: "Name", colRole: "Designation", colBlood: "Blood", colPhone: "Phone", colEmail: "Email", colJoined: "Joined",
+    noticesBadge: "Announcements", noticesTitle: "Notice Board", urgent: "Urgent", normal: "Notice",
+    fundsBadge: "Transparency", fundsTitle: "Organization Fund & Treasury",
+    totalIncome: "Total Income", totalExpense: "Total Expense", netBalance: "Net Balance",
+    colDate: "Date", colDesc: "Description", colType: "Type", colAmount: "Amount (BDT)", income: "Income", expense: "Expense",
+    contactBadge: "Reach Out", contactTitle: "Contact & Address", contactSub: "Have a question, event idea, or want to join our circle? Reach out to us anytime.",
+    lblAddress: "Address", lblPhone: "Phone", lblEmail: "Email", lblSocial: "Facebook",
+    sendMsgTitle: "Send Us a Message", phName: "Your Name", phPhone: "Phone or Email", phMsg: "Write your message...", btnSendMsg: "Send Message",
+    msgSentToast: "Message sent successfully!",
+    adminLoginTitle: "Admin Login", adminLoginHint: "Default Username: admin | Password: 1234", btnLogin: "Login",
+    invalidLogin: "Invalid username or password!",
+    adminPanelTitle: "Admin Control Panel", adminPanelSub: "Toggle visibility ON/OFF, switch themes, and add/edit/delete all content", btnLogout: "Logout",
+    tabVisibility: "1. Visibility & Theme", tabBranding: "2. Branding & Address", tabMembers: "3. Members",
+    tabGallery: "4. Gallery", tabEvents: "5. Events", tabNotices: "6. Notices", tabFunds: "7. Funds", tabMessages: "8. Messages & Backup",
+    themeSectionTitle: "Website Theme Switcher", themeModern: "Updated Modern", themeClassic: "Classic Portal",
+    visibilityTitle: "Public Section Visibility (ON / OFF)", visibilityHint: "Turn any section OFF to completely hide it from public visitors.",
+    visOn: "ON (Visible)", visOff: "OFF (Hidden)",
+    saveBtn: "Save Changes", addBtn: "Add New", editBtn: "Edit", deleteBtn: "Delete", cancelBtn: "Cancel",
+    savedToast: "Saved successfully!", deletedToast: "Deleted successfully!",
+    brandingTitle: "Logo, Cover Photo & Address Settings",
+    uploadLogo: "Upload Logo", uploadCover: "Upload Hero Cover Photo",
+    backupTitle: "JSON Data Backup & Restore", exportBackup: "Export Backup (JSON)", importBackup: "Import Backup (JSON)", resetDefault: "Reset Default Data",
+    noMessages: "No contact messages yet.", inboxTitle: "Visitor Messages Inbox",
+    dropGallery: "Drag & Drop or Click to Upload Multiple Photos",
+    footerCopy: "All Rights Reserved."
+  },
+  bn: {
+    estPrefix: "প্রতিষ্ঠিত:",
+    navHome: "হোম", navEvents: "ইভেন্ট", navGallery: "গ্যালারি", navMembers: "সদস্যবৃন্দ",
+    navSheet: "ডেটা শিট", navNotices: "নোটিশ", navFunds: "ফান্ড", navContact: "যোগাযোগ",
+    adminLogin: "অ্যাডমিন লগইন", adminPanel: "অ্যাডমিন প্যানেল",
+    heroBtnMembers: "সদস্যদের দেখুন", heroBtnGallery: "ইভেন্ট গ্যালারি", heroBtnContact: "যোগাযোগ করুন",
+    statMembers: "মোট সদস্য", statPhotos: "গ্যালারি ছবি", statEvents: "আসন্ন ইভেন্ট", statFund: "বর্তমান ফান্ড",
+    eventsBadge: "ইভেন্ট ও সময়সূচি", eventsTitle: "আসন্ন ইভেন্টসমূহ", nextEventIn: "পরবর্তী ইভেন্ট বাকি", days: "দিন", hrs: "ঘণ্টা", mins: "মিনিট",
+    galleryBadge: "স্মৃতিচারণ", galleryTitle: "ইভেন্ট ফটো গ্যালারি", catAll: "সবগুলো",
+    catAnniversary: "বার্ষিক প্রতিষ্ঠাবার্ষিকী", catTour: "বার্ষিক ট্যুর", catIftar: "ইফতার মাহফিল", catCharity: "সেবা ও ত্রাণ", catSports: "খেলাধুলা ও আড্ডা",
+    membersBadge: "আমাদের পরিবার", membersTitle: "সংগঠনের সদস্যবৃন্দ", allBlood: "সকল রক্তের গ্রুপ", searchMember: "সদস্য খুঁজুন...",
+    viewIdCard: "আইডি কার্ড দেখুন", memberIdLabel: "সদস্য আইডি", printIdCard: "আইডি কার্ড প্রিন্ট", closeBtn: "বন্ধ করুন",
+    sheetBadge: "সদস্য তালিকা", sheetTitle: "সদস্য ডেটা শিট", printSheet: "শিট প্রিন্ট", exportCSV: "CSV এক্সপোর্ট",
+    colId: "আইডি", colName: "নাম", colRole: "পদবি", colBlood: "রক্তের গ্রুপ", colPhone: "ফোন", colEmail: "ইমেইল", colJoined: "যোগদান",
+    noticesBadge: "ঘোষণাবলি", noticesTitle: "নোটিশ বোর্ড", urgent: "জরুরি", normal: "নোটিশ",
+    fundsBadge: "স্বচ্ছতা ও হিসাব", fundsTitle: "সংগঠনের ফান্ড ও তহবিল",
+    totalIncome: "মোট আয়", totalExpense: "মোট ব্যয়", netBalance: "বর্তমান ব্যালেন্স",
+    colDate: "তারিখ", colDesc: "বিবরণ", colType: "ধরন", colAmount: "পরিমাণ (টাকা)", income: "আয়", expense: "ব্যয়",
+    contactBadge: "যোগাযোগ", contactTitle: "যোগাযোগ ও ঠিকানা", contactSub: "যেকোনো প্রশ্ন, ইভেন্ট আইডিয়া বা আমাদের সাথে যুক্ত হতে চাইলে মেসেজ পাঠান।",
+    lblAddress: "ঠিকানা", lblPhone: "ফোন", lblEmail: "ইমেইল", lblSocial: "ফেসবুক",
+    sendMsgTitle: "আমাদের মেসেজ পাঠান", phName: "আপনার নাম", phPhone: "ফোন বা ইমেইল", phMsg: "আপনার মেসেজ লিখুন...", btnSendMsg: "মেসেজ পাঠান",
+    msgSentToast: "আপনার মেসেজ সফলভাবে পাঠানো হয়েছে!",
+    adminLoginTitle: "অ্যাডমিন লগইন", adminLoginHint: "ডিফল্ট ইউজারনেম: admin | পাসওয়ার্ড: 1234", btnLogin: "লগইন করুন",
+    invalidLogin: "ইউজারনেম বা পাসওয়ার্ড সঠিক নয়!",
+    adminPanelTitle: "অ্যাডমিন কন্ট্রোল প্যানেল", adminPanelSub: "সেকশন ON/OFF, থিম পরিবর্তন এবং সবকিছু Add/Edit/Delete করুন", btnLogout: "লগআউট",
+    tabVisibility: "১. ভিজিবিলিটি ও থিম", tabBranding: "২. লোগো, কভার ও ঠিকানা", tabMembers: "৩. সদস্যবৃন্দ",
+    tabGallery: "৪. গ্যালারি", tabEvents: "৫. ইভেন্ট", tabNotices: "৬. নোটিশ", tabFunds: "৭. ফান্ড", tabMessages: "৮. মেসেজ ও ব্যাকআপ",
+    themeSectionTitle: "ওয়েবসাইট থিম পরিবর্তন", themeModern: "আপডেটেড মডার্ন", themeClassic: "ক্লাসিক পোর্টাল",
+    visibilityTitle: "পাবলিক সেকশন কন্ট্রোল (ON / OFF)", visibilityHint: "যেকোনো অপশন OFF করে রাখলে সাধারণ ভিজিটররা সেটি দেখতে পাবে না।",
+    visOn: "চালু (ON)", visOff: "বন্ধ (OFF)",
+    saveBtn: "সংরক্ষণ করুন", addBtn: "নতুন যোগ করুন", editBtn: "এডিট", deleteBtn: "ডিলিট", cancelBtn: "বাতিল",
+    savedToast: "সফলভাবে সংরক্ষিত হয়েছে!", deletedToast: "সফলভাবে ডিলিট করা হয়েছে!",
+    brandingTitle: "লোগো, কভার ফটো ও ঠিকানা এডিট",
+    uploadLogo: "লোগো আপলোড করুন", uploadCover: "হিরো কভার ফটো আপলোড করুন",
+    backupTitle: "JSON ডেটা ব্যাকআপ ও রিস্টোর", exportBackup: "ব্যাকআপ ডাউনলোড (JSON)", importBackup: "ব্যাকআপ ইমপোর্ট (JSON)", resetDefault: "ডিফল্ট রিসেট",
+    noMessages: "এখনো কোনো ভিজিটর মেসেজ নেই।", inboxTitle: "ভিজিটর মেসেজ ইনবক্স",
+    dropGallery: "একাধিক ছবি ড্র্যাগ-অ্যান্ড-ড্রপ বা ক্লিক করে আপলোড করুন",
+    footerCopy: "সর্বস্বত্ব সংরক্ষিত।"
+  }
+};
+
+const GALLERY_CATS = ["Annual Anniversary", "Annual Tour", "Iftar Mahfil", "Charity & Relief", "Sports & Hangout"];
+const CAT_I18N_KEY = {
+  "Annual Anniversary": "catAnniversary",
+  "Annual Tour": "catTour",
+  "Iftar Mahfil": "catIftar",
+  "Charity & Relief": "catCharity",
+  "Sports & Hangout": "catSports"
+};
+
+let state = structuredClone(DEFAULT_STATE);
+let isAdmin = false;
+let currentGalleryCat = "ALL";
+let sheetSort = { key: 'id', asc: true };
+let calDate = new Date();
+let activeAdminTab = 'visibility';
+let editState = { type: null, id: null };
+
+function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key; }
+function loc(en, bn) { return state.lang === 'bn' ? (bn || en) : (en || bn); }
+function toBnDigits(str) {
+  if (state.lang !== 'bn') return String(str);
+  return String(str).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+}
+function formatMoney(num) {
+  const formatted = Number(num || 0).toLocaleString('en-US');
+  return (state.lang === 'bn' ? '৳' + toBnDigits(formatted) : '৳' + formatted);
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+async function persist() {
+  await saveStateToDB(state);
+  renderAll();
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ============================
+   RENDERING ENGINE
+   ============================ */
+function renderAll() {
+  document.body.classList.remove('theme-modern', 'theme-classic');
+  document.body.classList.add(state.theme === 'classic' ? 'theme-classic' : 'theme-modern');
+
+  // Language toggle button
+  document.getElementById('langToggleBtn').textContent = state.lang === 'en' ? 'বাংলা' : 'EN';
+  document.getElementById('adminBtnLabel').textContent = isAdmin ? t('adminPanel') : t('adminLogin');
+
+  // Translate static data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+  });
+
+  // Branding
+  const orgName = loc(state.branding.nameEn, state.branding.nameBn);
+  const estStr = `${t('estPrefix')} ${toBnDigits(state.branding.estYear)}`;
+  document.title = `${orgName} — ${estStr}`;
+  document.getElementById('navOrgName').textContent = orgName;
+  document.getElementById('navEst').textContent = estStr;
+  document.getElementById('heroEstBadge').textContent = estStr;
+  document.getElementById('heroTitle').textContent = orgName;
+  document.getElementById('heroTagline').textContent = loc(state.branding.taglineEn, state.branding.taglineBn);
+  document.getElementById('heroCoverImg').src = state.branding.cover;
+  document.getElementById('heroBtnMembers').textContent = t('heroBtnMembers');
+  document.getElementById('heroBtnGallery').textContent = t('heroBtnGallery');
+  document.getElementById('heroBtnContact').textContent = t('heroBtnContact');
+  document.getElementById('memberSearchInput').placeholder = t('searchMember');
+  document.getElementById('memberBloodFilter').options[0].textContent = t('allBlood');
+
+  const navLogo = document.getElementById('navLogoWrap');
+  if (state.branding.logo) {
+    navLogo.innerHTML = `<img src="${state.branding.logo}" class="w-full h-full object-cover" />`;
+  } else {
+    navLogo.innerHTML = `DM`;
+  }
+
+  // Section Visibility
+  const sections = ['events', 'gallery', 'members', 'datasheet', 'notices', 'funds', 'contact'];
+  sections.forEach(sec => {
+    const el = document.getElementById(sec);
+    if (el) el.style.display = state.visibility[sec] ? '' : 'none';
+  });
+
+  // Desktop Nav Links (respecting visibility)
+  const navItems = [
+    { id: 'home', label: t('navHome'), show: true },
+    { id: 'events', label: t('navEvents'), show: state.visibility.events },
+    { id: 'gallery', label: t('navGallery'), show: state.visibility.gallery },
+    { id: 'members', label: t('navMembers'), show: state.visibility.members },
+    { id: 'datasheet', label: t('navSheet'), show: state.visibility.datasheet },
+    { id: 'notices', label: t('navNotices'), show: state.visibility.notices },
+    { id: 'funds', label: t('navFunds'), show: state.visibility.funds },
+    { id: 'contact', label: t('navContact'), show: state.visibility.contact }
+  ];
+  document.getElementById('desktopNav').innerHTML = navItems
+    .filter(i => i.show)
+    .map(i => `<a href="#${i.id}" class="hover:text-indigo-500 transition">${i.label}</a>`)
+    .join('');
+
+  // Stats Bar
+  const balance = state.funds.reduce((acc, f) => acc + (f.type === 'income' ? Number(f.amount) : -Number(f.amount)), 0);
+  document.getElementById('statsBar').innerHTML = `
+    <div class="surface-soft rounded-2xl p-4 border"><div class="text-xs opacity-70 font-semibold">${t('statMembers')}</div><div class="text-2xl font-extrabold mt-1">${toBnDigits(state.members.length)}</div></div>
+    <div class="surface-soft rounded-2xl p-4 border"><div class="text-xs opacity-70 font-semibold">${t('statPhotos')}</div><div class="text-2xl font-extrabold mt-1">${toBnDigits(state.gallery.length)}</div></div>
+    <div class="surface-soft rounded-2xl p-4 border"><div class="text-xs opacity-70 font-semibold">${t('statEvents')}</div><div class="text-2xl font-extrabold mt-1">${toBnDigits(state.events.length)}</div></div>
+    <div class="surface-soft rounded-2xl p-4 border"><div class="text-xs opacity-70 font-semibold">${t('statFund')}</div><div class="text-2xl font-extrabold mt-1 text-emerald-500">${formatMoney(balance)}</div></div>
+  `;
+
+  renderEvents();
+  renderGallery();
+  renderMembers();
+  renderDataSheet();
+  renderNotices();
+  renderFunds();
+  renderContact();
+
+  document.getElementById('footerText').textContent = `© ${toBnDigits(new Date().getFullYear())} ${orgName} (${estStr}) • ${t('footerCopy')}`;
+
+  if (isAdmin && !document.getElementById('adminPanelModal').classList.contains('hidden')) {
+    renderAdminPanel();
+  }
+}
+
+function renderEvents() {
+  // Countdown
+  const now = new Date();
+  const upcoming = [...state.events]
+    .map(e => ({ ...e, dt: new Date(e.date + 'T18:00:00') }))
+    .filter(e => e.dt >= now)
+    .sort((a, b) => a.dt - b.dt)[0];
+
+  const cdBox = document.getElementById('countdownBox');
+  if (upcoming) {
+    const diff = upcoming.dt - now;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    cdBox.innerHTML = `<span class="opacity-75">${t('nextEventIn')}:</span> <span class="text-indigo-500">${toBnDigits(d)}${t('days')} ${toBnDigits(h)}${t('hrs')} ${toBnDigits(m)}${t('mins')}</span>`;
+  } else {
+    cdBox.innerHTML = `<span class="opacity-75">${t('eventsTitle')}</span>`;
+  }
+
+  // Calendar
+  const year = calDate.getFullYear(), month = calDate.getMonth();
+  const monthNamesEn = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const monthNamesBn = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  document.getElementById('calMonthTitle').textContent = `${state.lang === 'bn' ? monthNamesBn[month] : monthNamesEn[month]} ${toBnDigits(year)}`;
+
+  const eventDays = new Set(state.events.filter(e => {
+    const d = new Date(e.date);
+    return d.getFullYear() === year && d.getMonth() === month;
+  }).map(e => new Date(e.date).getDate()));
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const weekHdr = state.lang === 'bn' ? ['র','সো','ম','বু','বৃ','শু','শ'] : ['Su','Mo','Tu','We','Th','Fr','Sa'];
+  let html = weekHdr.map(w => `<div class="font-bold opacity-60 py-1">${w}</div>`).join('');
+  for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const hasEv = eventDays.has(d);
+    html += `<div class="py-1.5 rounded-lg ${hasEv ? 'accent-btn font-bold shadow' : 'opacity-80'}">${toBnDigits(d)}</div>`;
+  }
+  document.getElementById('calendarGrid').innerHTML = html;
+
+  // Events list
+  document.getElementById('eventsList').innerHTML = state.events.map(e => `
+    <div class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-3">
+      <div>
+        <div class="flex items-center justify-between gap-2 text-xs font-bold opacity-75">
+          <span>📅 ${toBnDigits(e.date)}</span>
+          <span>🕒 ${toBnDigits(e.time)}</span>
+        </div>
+        <h3 class="text-lg font-extrabold mt-2">${loc(e.titleEn, e.titleBn)}</h3>
+        <p class="text-xs opacity-80 mt-1.5 leading-relaxed">${loc(e.descEn, e.descBn)}</p>
+      </div>
+      <div class="text-xs font-bold text-indigo-500">📍 ${loc(e.venueEn, e.venueBn)}</div>
+    </div>
+  `).join('');
+}
+
+function shiftCalendar(delta) {
+  calDate.setMonth(calDate.getMonth() + delta);
+  renderEvents();
+}
+
+function renderGallery() {
+  const tabs = ['ALL', ...GALLERY_CATS];
+  document.getElementById('galleryCategoryTabs').innerHTML = tabs.map(cat => {
+    const label = cat === 'ALL' ? t('catAll') : t(CAT_I18N_KEY[cat]);
+    const active = currentGalleryCat === cat;
+    return `<button onclick="currentGalleryCat='${cat}';renderGallery()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'accent-btn shadow' : 'glass-card'}">${label}</button>`;
+  }).join('');
+
+  const items = currentGalleryCat === 'ALL' ? state.gallery : state.gallery.filter(g => g.category === currentGalleryCat);
+  document.getElementById('galleryGrid').innerHTML = items.map(g => `
+    <div onclick="openLightbox('${g.id}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group">
+      <div class="h-48 overflow-hidden relative">
+        <img src="${g.url}" alt="${loc(g.titleEn, g.titleBn)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-950/70 text-white text-[10px] font-bold">${t(CAT_I18N_KEY[g.category] || 'catAll')}</span>
+      </div>
+      <div class="p-3.5">
+        <div class="font-bold text-sm truncate">${loc(g.titleEn, g.titleBn)}</div>
+        <div class="text-[11px] opacity-70 mt-0.5">${toBnDigits(g.date)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openLightbox(id) {
+  const g = state.gallery.find(x => x.id === id);
+  if (!g) return;
+  document.getElementById('lbImg').src = g.url;
+  document.getElementById('lbTitle').textContent = loc(g.titleEn, g.titleBn);
+  document.getElementById('lbMeta').textContent = `${t(CAT_I18N_KEY[g.category] || 'catAll')} • ${toBnDigits(g.date)}`;
+  document.getElementById('lbDownload').href = g.url;
+  document.getElementById('lightboxModal').classList.remove('hidden');
+}
+
+function renderMembers() {
+  const q = (document.getElementById('memberSearchInput').value || '').toLowerCase();
+  const blood = document.getElementById('memberBloodFilter').value;
+  const list = state.members.filter(m => {
+    const matchBlood = blood === 'ALL' || m.blood === blood;
+    const text = `${m.id} ${m.nameEn} ${m.nameBn} ${m.roleEn} ${m.roleBn} ${m.phone}`.toLowerCase();
+    return matchBlood && text.includes(q);
+  });
+
+  document.getElementById('membersGrid').innerHTML = list.map(m => `
+    <div onclick="openIdCard('${m.id}')" class="glass-card rounded-3xl p-5 flex flex-col items-center text-center cursor-pointer hover:-translate-y-1 transition">
+      <img src="${m.photo}" alt="${m.nameEn}" class="w-24 h-24 rounded-full object-cover border-4 border-indigo-400/30 shadow-md" />
+      <h3 class="mt-3 font-extrabold text-base">${loc(m.nameEn, m.nameBn)}</h3>
+      <p class="text-xs font-bold text-indigo-500 mt-0.5">${loc(m.roleEn, m.roleBn)}</p>
+      <div class="mt-3 flex items-center gap-2 text-[11px] font-bold">
+        <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500">${m.blood}</span>
+        <span class="px-2.5 py-0.5 rounded-full surface-soft border">${toBnDigits(m.id)}</span>
+      </div>
+      <div class="mt-3 text-xs opacity-75">${toBnDigits(m.phone)}</div>
+      <span class="mt-3 text-[11px] font-bold text-indigo-500 underline">${t('viewIdCard')}</span>
+    </div>
+  `).join('');
+}
+
+function openIdCard(id) {
+  const m = state.members.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById('idOrgName').textContent = loc(state.branding.nameEn, state.branding.nameBn);
+  document.getElementById('idOrgEst').textContent = `${t('estPrefix')} ${toBnDigits(state.branding.estYear)}`;
+  document.getElementById('idPhoto').src = m.photo;
+  document.getElementById('idName').textContent = loc(m.nameEn, m.nameBn);
+  document.getElementById('idRole').textContent = loc(m.roleEn, m.roleBn);
+  document.getElementById('idCode').textContent = toBnDigits(m.id);
+  document.getElementById('idBlood').textContent = m.blood;
+  document.getElementById('idPhone').textContent = toBnDigits(m.phone);
+  document.getElementById('idJoined').textContent = toBnDigits(m.joined);
+  document.getElementById('idCardModal').classList.remove('hidden');
+}
+
+function sortSheet(key) {
+  if (sheetSort.key === key) sheetSort.asc = !sheetSort.asc;
+  else { sheetSort.key = key; sheetSort.asc = true; }
+  renderDataSheet();
+}
+
+function renderDataSheet() {
+  const list = [...state.members].sort((a, b) => {
+    const getV = (obj) => sheetSort.key === 'name' ? loc(obj.nameEn, obj.nameBn) : sheetSort.key === 'role' ? loc(obj.roleEn, obj.roleBn) : (obj[sheetSort.key] || '');
+    return sheetSort.asc ? String(getV(a)).localeCompare(String(getV(b))) : String(getV(b)).localeCompare(String(getV(a)));
+  });
+
+  document.getElementById('datasheetBody').innerHTML = list.map(m => `
+    <tr>
+      <td class="py-3 px-3 font-bold">${toBnDigits(m.id)}</td>
+      <td class="py-3 px-3 font-semibold flex items-center gap-2.5">
+        <img src="${m.photo}" class="w-8 h-8 rounded-full object-cover" />
+        <span>${loc(m.nameEn, m.nameBn)}</span>
+      </td>
+      <td class="py-3 px-3">${loc(m.roleEn, m.roleBn)}</td>
+      <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500 font-bold text-xs">${m.blood}</span></td>
+      <td class="py-3 px-3">${toBnDigits(m.phone)}</td>
+      <td class="py-3 px-3">${m.email}</td>
+      <td class="py-3 px-3">${toBnDigits(m.joined)}</td>
+    </tr>
+  `).join('');
+}
+
+function exportMembersCSV() {
+  const headers = ['ID', 'Name (EN)', 'Name (BN)', 'Designation (EN)', 'Designation (BN)', 'Blood Group', 'Phone', 'Email', 'Joined'];
+  const rows = state.members.map(m => [m.id, m.nameEn, m.nameBn, m.roleEn, m.roleBn, m.blood, m.phone, m.email, m.joined].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+  const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'DMFC_Members_DataSheet.csv';
+  a.click();
+}
+
+function printSection(elementId) {
+  const target = document.getElementById(elementId);
+  target.classList.add('print-target');
+  window.print();
+  target.classList.remove('print-target');
+}
+
+function renderNotices() {
+  document.getElementById('noticesList').innerHTML = state.notices.map(n => `
+    <div class="glass-card rounded-3xl p-5 border-l-4 ${n.priority === 'urgent' ? 'border-l-rose-500' : 'border-l-indigo-500'}">
+      <div class="flex items-center justify-between text-xs font-bold mb-2">
+        <span class="px-2.5 py-0.5 rounded-full ${n.priority === 'urgent' ? 'bg-rose-500/15 text-rose-500' : 'bg-indigo-500/15 text-indigo-500'}">${n.priority === 'urgent' ? t('urgent') : t('normal')}</span>
+        <span class="opacity-70">${toBnDigits(n.date)}</span>
+      </div>
+      <h3 class="font-extrabold text-base">${loc(n.titleEn, n.titleBn)}</h3>
+      <p class="text-xs opacity-80 mt-1.5 leading-relaxed">${loc(n.contentEn, n.contentBn)}</p>
+    </div>
+  `).join('');
+}
+
+function renderFunds() {
+  const inc = state.funds.filter(f => f.type === 'income').reduce((s, f) => s + Number(f.amount), 0);
+  const exp = state.funds.filter(f => f.type === 'expense').reduce((s, f) => s + Number(f.amount), 0);
+  const bal = inc - exp;
+
+  document.getElementById('fundSummaryCards').innerHTML = `
+    <div class="glass-card rounded-2xl p-5"><div class="text-xs opacity-70 font-bold">${t('totalIncome')}</div><div class="text-2xl font-extrabold text-emerald-500 mt-1">${formatMoney(inc)}</div></div>
+    <div class="glass-card rounded-2xl p-5"><div class="text-xs opacity-70 font-bold">${t('totalExpense')}</div><div class="text-2xl font-extrabold text-rose-500 mt-1">${formatMoney(exp)}</div></div>
+    <div class="glass-card rounded-2xl p-5"><div class="text-xs opacity-70 font-bold">${t('netBalance')}</div><div class="text-2xl font-extrabold text-indigo-500 mt-1">${formatMoney(bal)}</div></div>
+  `;
+
+  document.getElementById('fundsTableBody').innerHTML = state.funds.map(f => `
+    <tr>
+      <td class="py-2.5 px-3">${toBnDigits(f.date)}</td>
+      <td class="py-2.5 px-3 font-semibold">${loc(f.descEn, f.descBn)}</td>
+      <td class="py-2.5 px-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${f.type === 'income' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'}">${f.type === 'income' ? t('income') : t('expense')}</span></td>
+      <td class="py-2.5 px-3 text-right font-extrabold">${formatMoney(f.amount)}</td>
+    </tr>
+  `).join('');
+}
+
+function renderContact() {
+  document.getElementById('addressCardInfo').innerHTML = `
+    <div class="surface-soft p-3.5 rounded-2xl border"><div class="text-xs opacity-70 font-bold">${t('lblAddress')}</div><div class="font-semibold mt-0.5">📍 ${loc(state.branding.addressEn, state.branding.addressBn)}</div></div>
+    <div class="surface-soft p-3.5 rounded-2xl border"><div class="text-xs opacity-70 font-bold">${t('lblPhone')}</div><div class="font-semibold mt-0.5">📞 ${toBnDigits(state.branding.phone)}</div></div>
+    <div class="surface-soft p-3.5 rounded-2xl border"><div class="text-xs opacity-70 font-bold">${t('lblEmail')}</div><div class="font-semibold mt-0.5">✉️ ${state.branding.email}</div></div>
+    <div class="surface-soft p-3.5 rounded-2xl border"><div class="text-xs opacity-70 font-bold">${t('lblSocial')}</div><div class="font-semibold mt-0.5">🌐 ${state.branding.facebook}</div></div>
+  `;
+}
+
+async function submitContactForm(e) {
+  e.preventDefault();
+  state.messages.unshift({
+    id: 'MSG-' + Date.now(),
+    name: document.getElementById('cName').value.trim(),
+    contact: document.getElementById('cPhone').value.trim(),
+    message: document.getElementById('cMsg').value.trim(),
+    date: new Date().toISOString().slice(0, 10)
+  });
+  e.target.reset();
+  await persist();
+  showToast(t('msgSentToast'));
+}
+
+/* ============================
+   LANGUAGE & MODALS
+   ============================ */
+async function toggleLang() {
+  state.lang = state.lang === 'en' ? 'bn' : 'en';
+  await persist();
+}
+
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+function openAdminEntry() {
+  if (isAdmin) {
+    document.getElementById('adminPanelModal').classList.remove('hidden');
+    renderAdminPanel();
+  } else {
+    document.getElementById('loginError').classList.add('hidden');
+    document.getElementById('loginPass').value = '';
+    document.getElementById('adminLoginModal').classList.remove('hidden');
+  }
+}
+
+function handleAdminLogin(e) {
+  e.preventDefault();
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value.trim();
+  if (u === state.adminCreds.user && p === state.adminCreds.pass) {
+    isAdmin = true;
+    closeModal('adminLoginModal');
+    renderAll();
+    document.getElementById('adminPanelModal').classList.remove('hidden');
+    renderAdminPanel();
+  } else {
+    const err = document.getElementById('loginError');
+    err.textContent = t('invalidLogin');
+    err.classList.remove('hidden');
+  }
+}
+
+function adminLogout() {
+  isAdmin = false;
+  closeModal('adminPanelModal');
+  renderAll();
+}
+
+/* ============================
+   8-TAB ADMIN CONTROL PANEL
+   ============================ */
+function renderAdminPanel() {
+  const tabs = [
+    { id: 'visibility', label: t('tabVisibility') },
+    { id: 'branding', label: t('tabBranding') },
+    { id: 'members', label: t('tabMembers') },
+    { id: 'gallery', label: t('tabGallery') },
+    { id: 'events', label: t('tabEvents') },
+    { id: 'notices', label: t('tabNotices') },
+    { id: 'funds', label: t('tabFunds') },
+    { id: 'messages', label: t('tabMessages') }
+  ];
+
+  document.getElementById('adminTabBar').innerHTML = tabs.map(tb => `
+    <button onclick="activeAdminTab='${tb.id}';editState={type:null,id:null};renderAdminPanel()" class="px-3 py-1.5 rounded-xl transition ${activeAdminTab === tb.id ? 'accent-btn shadow' : 'surface-soft border'}">${tb.label}</button>
+  `).join('');
+
+  const c = document.getElementById('adminTabContent');
+
+  if (activeAdminTab === 'visibility') {
+    const visList = [
+      { key: 'events', label: t('navEvents') },
+      { key: 'gallery', label: t('navGallery') },
+      { key: 'members', label: t('navMembers') },
+      { key: 'datasheet', label: t('navSheet') },
+      { key: 'notices', label: t('navNotices') },
+      { key: 'funds', label: t('navFunds') },
+      { key: 'contact', label: t('navContact') }
+    ];
+    c.innerHTML = `
+      <div class="surface-soft p-5 rounded-2xl border space-y-3">
+        <h4 class="font-extrabold text-base">${t('themeSectionTitle')}</h4>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="setTheme('modern')" class="px-5 py-2.5 rounded-xl text-sm font-bold border ${state.theme==='modern' ? 'accent-btn shadow' : ''}">✨ ${t('themeModern')}</button>
+          <button onclick="setTheme('classic')" class="px-5 py-2.5 rounded-xl text-sm font-bold border ${state.theme==='classic' ? 'accent-btn shadow' : ''}">🏛️ ${t('themeClassic')}</button>
+        </div>
+      </div>
+
+      <div class="surface-soft p-5 rounded-2xl border space-y-3">
+        <div>
+          <h4 class="font-extrabold text-base">${t('visibilityTitle')}</h4>
+          <p class="text-xs opacity-75 mt-0.5">${t('visibilityHint')}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${visList.map(v => `
+            <div class="glass-card p-4 rounded-2xl flex items-center justify-between gap-2">
+              <span class="font-bold text-sm">${v.label}</span>
+              <button onclick="toggleVisibility('${v.key}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white ${state.visibility[v.key] ? 'bg-emerald-600' : 'bg-slate-500'}">
+                ${state.visibility[v.key] ? t('visOn') : t('visOff')}
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  else if (activeAdminTab === 'branding') {
+    const b = state.branding;
+    c.innerHTML = `
+      <form onsubmit="saveBranding(event)" class="space-y-4">
+        <h4 class="font-extrabold text-base">${t('brandingTitle')}</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div><label class="text-xs font-bold block mb-1">Org Name (EN)</label><input id="bNameEn" value="${b.nameEn}" class="w-full px-3 py-2 rounded-xl border text-sm" required /></div>
+          <div><label class="text-xs font-bold block mb-1">Org Name (BN)</label><input id="bNameBn" value="${b.nameBn}" class="w-full px-3 py-2 rounded-xl border text-sm" required /></div>
+          <div><label class="text-xs font-bold block mb-1">Tagline (EN)</label><input id="bTagEn" value="${b.taglineEn}" class="w-full px-3 py-2 rounded-xl border text-sm" /></div>
+          <div><label class="text-xs font-bold block mb-1">Tagline (BN)</label><input id="bTagBn" value="${b.taglineBn}" class="w-full px-3 py-2 rounded-xl border text-sm" /></div>
+          <div><label class="text-xs font-bold block mb-1">Established Year</label><input id="bEst" value="${b.estYear}" class="w-full px-3 py-2 rounded-xl border text-sm" /></div>
+          <div><label class="text-xs font-bold block mb-1">${t('lblPhone')}</label><input id="bPhone" value="${b.phone}" class="w-full px-3 py-2 rounded-xl border text-sm" /></div>
+          <div><label class="text-xs font-bold block mb-1">${t('lblAddress')} (EN)</label><input id="bAddrEn" value="${b.addressEn}" class="w-full px-3 py-2 rounded-xl border text-sm" /></div>
+          <div><label class="text-xs font-bold block mb-1">${t('lblAddress')} (BN)</label><input id="bAddrBn" value="${b.addressBn}" class="w-full px-3 py-2 rounded-xl border text-sm" /></div>
+          <div><label class="text-xs font-bold block mb-1">${t('lblEmail')}</label><input id="bEmail" value="${b.email}" class="w-full px-3 py-2 rounded-xl border text-sm" /></div>
+          <div><label class="text-xs font-bold block mb-1">${t('lblSocial')}</label><input id="bFb" value="${b.facebook}" class="w-full px-3 py-2 rounded-xl border text-sm" /></div>
+          <div class="surface-soft p-3.5 rounded-2xl border">
+            <label class="text-xs font-bold block mb-1.5">${t('uploadLogo')}</label>
+            <input id="bLogoFile" type="file" accept="image/*" class="text-xs w-full" />
+          </div>
+          <div class="surface-soft p-3.5 rounded-2xl border">
+            <label class="text-xs font-bold block mb-1.5">${t('uploadCover')}</label>
+            <input id="bCoverFile" type="file" accept="image/*" class="text-xs w-full" />
+          </div>
+        </div>
+        <button type="submit" class="accent-btn px-6 py-2.5 rounded-xl font-bold text-sm shadow">${t('saveBtn')}</button>
+      </form>
+    `;
+  }
+
+  else if (activeAdminTab === 'members') {
+    const editing = editState.type === 'member' ? state.members.find(m => m.id === editState.id) : null;
+    c.innerHTML = `
+      <form onsubmit="saveMember(event)" class="surface-soft p-4 rounded-2xl border grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <input id="mId" value="${editing ? editing.id : 'DMFC-00' + (state.members.length + 1)}" placeholder="ID (DMFC-005)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="mNameEn" value="${editing ? editing.nameEn : ''}" placeholder="Name (EN)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="mNameBn" value="${editing ? editing.nameBn : ''}" placeholder="নাম (বাংলা)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="mRoleEn" value="${editing ? editing.roleEn : ''}" placeholder="Designation (EN)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="mRoleBn" value="${editing ? editing.roleBn : ''}" placeholder="পদবি (বাংলা)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <select id="mBlood" class="px-3 py-2 rounded-xl border text-sm">
+          ${['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(b => `<option ${editing && editing.blood===b ? 'selected':''}>${b}</option>`).join('')}
+        </select>
+        <input id="mPhone" value="${editing ? editing.phone : ''}" placeholder="Phone" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="mEmail" value="${editing ? editing.email : ''}" placeholder="Email" class="px-3 py-2 rounded-xl border text-sm" />
+        <input id="mJoined" value="${editing ? editing.joined : '2005'}" placeholder="Joined Year" class="px-3 py-2 rounded-xl border text-sm" />
+        <div class="sm:col-span-2"><input id="mPhotoFile" type="file" accept="image/*" class="text-xs w-full" /></div>
+        <div class="flex gap-2">
+          <button type="submit" class="accent-btn flex-1 py-2 rounded-xl text-xs font-bold">${editing ? t('saveBtn') : t('addBtn')}</button>
+          ${editing ? `<button type="button" onclick="editState={type:null,id:null};renderAdminPanel()" class="px-3 py-2 rounded-xl border text-xs font-bold">${t('cancelBtn')}</button>` : ''}
+        </div>
+      </form>
+      <div class="space-y-2">
+        ${state.members.map(m => `
+          <div class="glass-card p-3 rounded-2xl flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${m.photo}" class="w-10 h-10 rounded-full object-cover shrink-0" />
+              <div class="truncate">
+                <div class="font-bold text-sm truncate">${loc(m.nameEn, m.nameBn)} (${m.blood})</div>
+                <div class="text-xs opacity-70 truncate">${loc(m.roleEn, m.roleBn)} • ${m.id}</div>
+              </div>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button onclick="editState={type:'member',id:'${m.id}'};renderAdminPanel()" class="px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">${t('editBtn')}</button>
+              <button onclick="deleteItem('members','${m.id}')" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">${t('deleteBtn')}</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  else if (activeAdminTab === 'gallery') {
+    const editing = editState.type === 'gallery' ? state.gallery.find(g => g.id === editState.id) : null;
+    c.innerHTML = `
+      <form onsubmit="saveGalleryItem(event)" class="surface-soft p-4 rounded-2xl border grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <input id="gTitleEn" value="${editing ? editing.titleEn : ''}" placeholder="Photo Title (EN)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="gTitleBn" value="${editing ? editing.titleBn : ''}" placeholder="ছবির শিরোনাম (বাংলা)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <select id="gCat" class="px-3 py-2 rounded-xl border text-sm">
+          ${GALLERY_CATS.map(cat => `<option value="${cat}" ${editing && editing.category===cat ? 'selected':''}>${t(CAT_I18N_KEY[cat])}</option>`).join('')}
+        </select>
+        <input id="gDate" type="date" value="${editing ? editing.date : new Date().toISOString().slice(0,10)}" class="px-3 py-2 rounded-xl border text-sm" />
+        <div class="sm:col-span-2 p-3 rounded-xl border-2 border-dashed border-indigo-400/60 text-center">
+          <label class="text-xs font-bold block mb-1">${t('dropGallery')}</label>
+          <input id="gFiles" type="file" accept="image/*" ${editing ? '' : 'multiple'} class="text-xs" />
+        </div>
+        <div class="sm:col-span-2 flex gap-2">
+          <button type="submit" class="accent-btn px-5 py-2 rounded-xl text-xs font-bold">${editing ? t('saveBtn') : t('addBtn')}</button>
+          ${editing ? `<button type="button" onclick="editState={type:null,id:null};renderAdminPanel()" class="px-3 py-2 rounded-xl border text-xs font-bold">${t('cancelBtn')}</button>` : ''}
+        </div>
+      </form>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+        ${state.gallery.map(g => `
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <img src="${g.url}" class="h-32 w-full object-cover" />
+            <div class="p-3 flex items-center justify-between gap-2">
+              <div class="truncate">
+                <div class="font-bold text-xs truncate">${loc(g.titleEn, g.titleBn)}</div>
+                <div class="text-[10px] opacity-70">${t(CAT_I18N_KEY[g.category] || 'catAll')}</div>
+              </div>
+              <div class="flex gap-1 shrink-0">
+                <button onclick="editState={type:'gallery',id:'${g.id}'};renderAdminPanel()" class="px-2 py-1 rounded bg-amber-500 text-white text-[10px] font-bold">${t('editBtn')}</button>
+                <button onclick="deleteItem('gallery','${g.id}')" class="px-2 py-1 rounded bg-rose-600 text-white text-[10px] font-bold">${t('deleteBtn')}</button>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  else if (activeAdminTab === 'events') {
+    const editing = editState.type === 'event' ? state.events.find(e => e.id === editState.id) : null;
+    c.innerHTML = `
+      <form onsubmit="saveEvent(event)" class="surface-soft p-4 rounded-2xl border grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <input id="eTitleEn" value="${editing ? editing.titleEn : ''}" placeholder="Event Title (EN)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="eTitleBn" value="${editing ? editing.titleBn : ''}" placeholder="ইভেন্টের নাম (বাংলা)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="eDate" type="date" value="${editing ? editing.date : new Date().toISOString().slice(0,10)}" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="eTime" value="${editing ? editing.time : '06:00 PM'}" placeholder="Time" class="px-3 py-2 rounded-xl border text-sm" />
+        <input id="eVenueEn" value="${editing ? editing.venueEn : ''}" placeholder="Venue (EN)" class="px-3 py-2 rounded-xl border text-sm" />
+        <input id="eVenueBn" value="${editing ? editing.venueBn : ''}" placeholder="ভেন্যু (বাংলা)" class="px-3 py-2 rounded-xl border text-sm" />
+        <input id="eDescEn" value="${editing ? editing.descEn : ''}" placeholder="Description (EN)" class="px-3 py-2 rounded-xl border text-sm" />
+        <input id="eDescBn" value="${editing ? editing.descBn : ''}" placeholder="বিবরণ (বাংলা)" class="px-3 py-2 rounded-xl border text-sm" />
+        <div class="sm:col-span-2 flex gap-2">
+          <button type="submit" class="accent-btn px-5 py-2 rounded-xl text-xs font-bold">${editing ? t('saveBtn') : t('addBtn')}</button>
+          ${editing ? `<button type="button" onclick="editState={type:null,id:null};renderAdminPanel()" class="px-3 py-2 rounded-xl border text-xs font-bold">${t('cancelBtn')}</button>` : ''}
+        </div>
+      </form>
+      <div class="space-y-2">
+        ${state.events.map(e => `
+          <div class="glass-card p-3 rounded-2xl flex items-center justify-between gap-2">
+            <div><div class="font-bold text-sm">${loc(e.titleEn, e.titleBn)}</div><div class="text-xs opacity-70">${e.date} • ${loc(e.venueEn, e.venueBn)}</div></div>
+            <div class="flex gap-1.5">
+              <button onclick="editState={type:'event',id:'${e.id}'};renderAdminPanel()" class="px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">${t('editBtn')}</button>
+              <button onclick="deleteItem('events','${e.id}')" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">${t('deleteBtn')}</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  else if (activeAdminTab === 'notices') {
+    const editing = editState.type === 'notice' ? state.notices.find(n => n.id === editState.id) : null;
+    c.innerHTML = `
+      <form onsubmit="saveNotice(event)" class="surface-soft p-4 rounded-2xl border grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <input id="nTitleEn" value="${editing ? editing.titleEn : ''}" placeholder="Notice Title (EN)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="nTitleBn" value="${editing ? editing.titleBn : ''}" placeholder="নোটিশ শিরোনাম (বাংলা)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="nDate" type="date" value="${editing ? editing.date : new Date().toISOString().slice(0,10)}" class="px-3 py-2 rounded-xl border text-sm" />
+        <select id="nPriority" class="px-3 py-2 rounded-xl border text-sm">
+          <option value="normal" ${editing && editing.priority==='normal'?'selected':''}>${t('normal')}</option>
+          <option value="urgent" ${editing && editing.priority==='urgent'?'selected':''}>${t('urgent')}</option>
+        </select>
+        <textarea id="nContEn" placeholder="Content (EN)" class="px-3 py-2 rounded-xl border text-sm">${editing ? editing.contentEn : ''}</textarea>
+        <textarea id="nContBn" placeholder="বিস্তারিত (বাংলা)" class="px-3 py-2 rounded-xl border text-sm">${editing ? editing.contentBn : ''}</textarea>
+        <div class="sm:col-span-2 flex gap-2">
+          <button type="submit" class="accent-btn px-5 py-2 rounded-xl text-xs font-bold">${editing ? t('saveBtn') : t('addBtn')}</button>
+          ${editing ? `<button type="button" onclick="editState={type:null,id:null};renderAdminPanel()" class="px-3 py-2 rounded-xl border text-xs font-bold">${t('cancelBtn')}</button>` : ''}
+        </div>
+      </form>
+      <div class="space-y-2">
+        ${state.notices.map(n => `
+          <div class="glass-card p-3 rounded-2xl flex items-center justify-between gap-2">
+            <div><div class="font-bold text-sm">${loc(n.titleEn, n.titleBn)}</div><div class="text-xs opacity-70">${n.date} • ${n.priority}</div></div>
+            <div class="flex gap-1.5">
+              <button onclick="editState={type:'notice',id:'${n.id}'};renderAdminPanel()" class="px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">${t('editBtn')}</button>
+              <button onclick="deleteItem('notices','${n.id}')" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">${t('deleteBtn')}</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  else if (activeAdminTab === 'funds') {
+    const editing = editState.type === 'fund' ? state.funds.find(f => f.id === editState.id) : null;
+    c.innerHTML = `
+      <form onsubmit="saveFund(event)" class="surface-soft p-4 rounded-2xl border grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <input id="fDescEn" value="${editing ? editing.descEn : ''}" placeholder="Description (EN)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="fDescBn" value="${editing ? editing.descBn : ''}" placeholder="বিবরণ (বাংলা)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <input id="fDate" type="date" value="${editing ? editing.date : new Date().toISOString().slice(0,10)}" class="px-3 py-2 rounded-xl border text-sm" />
+        <select id="fType" class="px-3 py-2 rounded-xl border text-sm">
+          <option value="income" ${editing && editing.type==='income'?'selected':''}>${t('income')}</option>
+          <option value="expense" ${editing && editing.type==='expense'?'selected':''}>${t('expense')}</option>
+        </select>
+        <input id="fAmount" type="number" value="${editing ? editing.amount : ''}" placeholder="Amount (BDT)" class="px-3 py-2 rounded-xl border text-sm" required />
+        <div class="flex gap-2">
+          <button type="submit" class="accent-btn flex-1 py-2 rounded-xl text-xs font-bold">${editing ? t('saveBtn') : t('addBtn')}</button>
+          ${editing ? `<button type="button" onclick="editState={type:null,id:null};renderAdminPanel()" class="px-3 py-2 rounded-xl border text-xs font-bold">${t('cancelBtn')}</button>` : ''}
+        </div>
+      </form>
+      <div class="space-y-2">
+        ${state.funds.map(f => `
+          <div class="glass-card p-3 rounded-2xl flex items-center justify-between gap-2">
+            <div><div class="font-bold text-sm">${loc(f.descEn, f.descBn)}</div><div class="text-xs opacity-70">${f.date} • ${formatMoney(f.amount)} (${f.type})</div></div>
+            <div class="flex gap-1.5">
+              <button onclick="editState={type:'fund',id:'${f.id}'};renderAdminPanel()" class="px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">${t('editBtn')}</button>
+              <button onclick="deleteItem('funds','${f.id}')" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">${t('deleteBtn')}</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  else if (activeAdminTab === 'messages') {
+    c.innerHTML = `
+      <div class="surface-soft p-4 rounded-2xl border space-y-3">
+        <h4 class="font-extrabold text-sm">${t('backupTitle')}</h4>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportBackupJSON()" class="accent-btn px-4 py-2 rounded-xl text-xs font-bold">${t('exportBackup')}</button>
+          <label class="px-4 py-2 rounded-xl border text-xs font-bold cursor-pointer surface-soft">
+            ${t('importBackup')}
+            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+          <button onclick="resetToDefault()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">${t('resetDefault')}</button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="font-extrabold text-sm">${t('inboxTitle')} (${toBnDigits(state.messages.length)})</h4>
+        ${state.messages.length === 0 ? `<div class="text-xs opacity-70 p-4 surface-soft rounded-2xl border">${t('noMessages')}</div>` :
+          state.messages.map(m => `
+            <div class="glass-card p-3.5 rounded-2xl flex items-start justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm">${m.name} <span class="text-xs font-normal opacity-70">(${m.contact} • ${m.date})</span></div>
+                <p class="text-xs opacity-85 mt-1">${m.message}</p>
+              </div>
+              <button onclick="deleteItem('messages','${m.id}')" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold shrink-0">${t('deleteBtn')}</button>
+            </div>
+          `).join('')}
+      </div>
+    `;
+  }
+}
+
+/* ============================
+   ADMIN CRUD ACTIONS
+   ============================ */
+async function setTheme(th) { state.theme = th; await persist(); showToast(t('savedToast')); }
+async function toggleVisibility(key) { state.visibility[key] = !state.visibility[key]; await persist(); }
+
+async function saveBranding(e) {
+  e.preventDefault();
+  const b = state.branding;
+  b.nameEn = document.getElementById('bNameEn').value.trim();
+  b.nameBn = document.getElementById('bNameBn').value.trim();
+  b.taglineEn = document.getElementById('bTagEn').value.trim();
+  b.taglineBn = document.getElementById('bTagBn').value.trim();
+  b.estYear = document.getElementById('bEst').value.trim();
+  b.phone = document.getElementById('bPhone').value.trim();
+  b.addressEn = document.getElementById('bAddrEn').value.trim();
+  b.addressBn = document.getElementById('bAddrBn').value.trim();
+  b.email = document.getElementById('bEmail').value.trim();
+  b.facebook = document.getElementById('bFb').value.trim();
+
+  const logoF = document.getElementById('bLogoFile').files[0];
+  if (logoF) b.logo = await fileToBase64(logoF);
+  const coverF = document.getElementById('bCoverFile').files[0];
+  if (coverF) b.cover = await fileToBase64(coverF);
+
+  await persist();
+  showToast(t('savedToast'));
+}
+
+async function saveMember(e) {
+  e.preventDefault();
+  const file = document.getElementById('mPhotoFile').files[0];
+  const existing = editState.type === 'member' ? state.members.find(m => m.id === editState.id) : null;
+  const nameEn = document.getElementById('mNameEn').value.trim();
+  const photo = file ? await fileToBase64(file) : (existing ? existing.photo : makeAvatarSVG(nameEn.slice(0,2).toUpperCase(), '#4f46e5', '#06b6d4'));
+
+  const obj = {
+    id: document.getElementById('mId').value.trim(),
+    nameEn,
+    nameBn: document.getElementById('mNameBn').value.trim(),
+    roleEn: document.getElementById('mRoleEn').value.trim(),
+    roleBn: document.getElementById('mRoleBn').value.trim(),
+    blood: document.getElementById('mBlood').value,
+    phone: document.getElementById('mPhone').value.trim(),
+    email: document.getElementById('mEmail').value.trim(),
+    joined: document.getElementById('mJoined').value.trim(),
+    photo
+  };
+
+  if (existing) {
+    const idx = state.members.findIndex(m => m.id === editState.id);
+    state.members[idx] = obj;
+  } else {
+    state.members.push(obj);
+  }
+  editState = { type: null, id: null };
+  await persist();
+  showToast(t('savedToast'));
+}
+
+async function saveGalleryItem(e) {
+  e.preventDefault();
+  const files = Array.from(document.getElementById('gFiles').files || []);
+  const titleEn = document.getElementById('gTitleEn').value.trim();
+  const titleBn = document.getElementById('gTitleBn').value.trim();
+  const category = document.getElementById('gCat').value;
+  const date = document.getElementById('gDate').value;
+
+  if (editState.type === 'gallery') {
+    const idx = state.gallery.findIndex(g => g.id === editState.id);
+    if (idx > -1) {
+      const url = files[0] ? await fileToBase64(files[0]) : state.gallery[idx].url;
+      state.gallery[idx] = { ...state.gallery[idx], titleEn, titleBn, category, date, url };
+    }
+  } else {
+    if (files.length === 0) {
+      state.gallery.unshift({ id: 'G' + Date.now(), titleEn, titleBn, category, date, url: makeCoverSVG(titleEn.toUpperCase(), '#4f46e5', '#ec4899') });
+    } else {
+      for (let i = 0; i < files.length; i++) {
+        const url = await fileToBase64(files[i]);
+        state.gallery.unshift({ id: 'G' + Date.now() + '_' + i, titleEn, titleBn, category, date, url });
+      }
+    }
+  }
+  editState = { type: null, id: null };
+  await persist();
+  showToast(t('savedToast'));
+}
+
+async function saveEvent(e) {
+  e.preventDefault();
+  const obj = {
+    id: editState.type === 'event' ? editState.id : 'E' + Date.now(),
+    titleEn: document.getElementById('eTitleEn').value.trim(),
+    titleBn: document.getElementById('eTitleBn').value.trim(),
+    date: document.getElementById('eDate').value,
+    time: document.getElementById('eTime').value.trim(),
+    venueEn: document.getElementById('eVenueEn').value.trim(),
+    venueBn: document.getElementById('eVenueBn').value.trim(),
+    descEn: document.getElementById('eDescEn').value.trim(),
+    descBn: document.getElementById('eDescBn').value.trim()
+  };
+  if (editState.type === 'event') {
+    const idx = state.events.findIndex(x => x.id === editState.id);
+    state.events[idx] = obj;
+  } else state.events.unshift(obj);
+  editState = { type: null, id: null };
+  await persist();
+  showToast(t('savedToast'));
+}
+
+async function saveNotice(e) {
+  e.preventDefault();
+  const obj = {
+    id: editState.type === 'notice' ? editState.id : 'N' + Date.now(),
+    titleEn: document.getElementById('nTitleEn').value.trim(),
+    titleBn: document.getElementById('nTitleBn').value.trim(),
+    date: document.getElementById('nDate').value,
+    priority: document.getElementById('nPriority').value,
+    contentEn: document.getElementById('nContEn').value.trim(),
+    contentBn: document.getElementById('nContBn').value.trim()
+  };
+  if (editState.type === 'notice') {
+    const idx = state.notices.findIndex(x => x.id === editState.id);
+    state.notices[idx] = obj;
+  } else state.notices.unshift(obj);
+  editState = { type: null, id: null };
+  await persist();
+  showToast(t('savedToast'));
+}
+
+async function saveFund(e) {
+  e.preventDefault();
+  const obj = {
+    id: editState.type === 'fund' ? editState.id : 'F' + Date.now(),
+    descEn: document.getElementById('fDescEn').value.trim(),
+    descBn: document.getElementById('fDescBn').value.trim(),
+    date: document.getElementById('fDate').value,
+    type: document.getElementById('fType').value,
+    amount: Number(document.getElementById('fAmount').value)
+  };
+  if (editState.type === 'fund') {
+    const idx = state.funds.findIndex(x => x.id === editState.id);
+    state.funds[idx] = obj;
+  } else state.funds.unshift(obj);
+  editState = { type: null, id: null };
+  await persist();
+  showToast(t('savedToast'));
+}
+
+async function deleteItem(collection, id) {
+  state[collection] = state[collection].filter(x => x.id !== id);
+  await persist();
+  showToast(t('deletedToast'));
+}
+
+function exportBackupJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'DMFC_Portal_Backup.json';
+  a.click();
+}
+
+function importBackupJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (parsed && parsed.branding && parsed.members) {
+        state = parsed;
+        await persist();
+        showToast(t('savedToast'));
+      }
+    } catch { showToast('Invalid JSON file'); }
+  };
+  reader.readAsText(file);
+}
+
+async function resetToDefault() {
+  state = structuredClone(DEFAULT_STATE);
+  await persist();
+  showToast(t('savedToast'));
+}
+
+/* ============================
+   INIT
+   ============================ */
+(async function init() {
+  try {
+    const saved = await loadStateFromDB();
+    if (saved && saved.branding) state = saved;
+  } catch (err) {
+    console.warn('IndexedDB unavailable, using in-memory state:', err);
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>
