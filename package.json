@@ -1,7 +1,7 @@
 {
   "name": "dont-mind-friend-circle",
-  "version": "3.0.0",
-  "description": "Don't Mind Friend Circle (Est. 2005) \u2014 Bilingual Organization Portal with Admin Control Panel",
+  "version": "4.0.0",
+  "description": "Don't Mind Friend Circle (Est. 26 Feb 2005) \u2014 Official Organization Portal",
   "private": true,
   "scripts": {
     "dev": "npx serve -s .",
