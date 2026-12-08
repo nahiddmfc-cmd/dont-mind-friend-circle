@@ -253,6 +253,12 @@
           <span id="nav-admin-text" data-i18n="admin_login">Admin Login</span>
         </button>
 
+        <!-- Member Login / Profile -->
+        <button id="nav-member-btn" onclick="handleMemberNavClick()" class="px-3.5 py-1.5 rounded-xl bg-white hover:opacity-90 border border-slate-200 text-xs font-extrabold text-slate-800 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-user text-indigo-500"></i>
+          <span id="nav-member-text" class="hidden sm:inline max-w-[90px] truncate">Member Login</span>
+        </button>
+
         <!-- Mobile Menu Toggle -->
         <button onclick="toggleMobileMenu()" class="lg:hidden w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center">
           <i class="fa-solid fa-bars"></i>
@@ -434,10 +440,16 @@
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5" data-i18n="sec_members_sub">Click any member card to view &amp; print their Digital Member ID Card.</p>
         </div>
 
-        <button onclick="openMemberModal()" class="admin-only px-4 py-2.5 rounded-xl accent-btn text-xs font-extrabold shadow-md flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-user-plus"></i>
-          <span data-i18n="add_member">Add Member</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="openMemberAuth('register')" class="px-4 py-2.5 rounded-xl bg-white border border-indigo-300 text-indigo-600 text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-id-card"></i>
+            <span data-i18n="join_member">Register as Member</span>
+          </button>
+          <button onclick="openMemberModal()" class="admin-only px-4 py-2.5 rounded-xl accent-btn text-xs font-extrabold shadow-md flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-user-plus"></i>
+            <span data-i18n="add_member">Add Member</span>
+          </button>
+        </div>
       </div>
 
       <!-- Search & Filter Bar -->
@@ -1188,13 +1200,6 @@
               </div>
             </div>
 
-            <div class="pt-4 border-t border-slate-200 space-y-2.5">
-              <h4 class="text-sm font-extrabold text-slate-900">Change Admin Password</h4>
-              <form onsubmit="handleChangePassword(event)" class="flex gap-2 max-w-sm">
-                <input type="password" id="new-admin-pass" required="" minlength="4" placeholder="New Password / PIN" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                <button type="submit" class="px-4 py-2 rounded-xl accent-btn text-xs font-extrabold">Save</button>
-              </form>
-            </div>
           </div>
         </div>
       </div>
@@ -1202,6 +1207,96 @@
   </div>
 
   <!-- ==================== MODALS ==================== -->
+
+
+  <!-- 0. Member Login / Register Modal -->
+  <div id="member-auth-modal" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto hidden">
+    <div class="surface-card max-w-md w-full p-6 shadow-2xl my-auto animate-fade">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="font-display font-extrabold text-lg text-slate-900" data-i18n="member_area">Member Area</h3>
+        <button onclick="closeModal('member-auth-modal')" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-xs"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 mt-4">
+        <button type="button" id="ma-tab-login" onclick="setMemberAuthTab('login')" class="px-3 py-2 rounded-xl text-xs font-extrabold" data-i18n="tab_login">Login</button>
+        <button type="button" id="ma-tab-register" onclick="setMemberAuthTab('register')" class="px-3 py-2 rounded-xl text-xs font-extrabold" data-i18n="tab_register">Register</button>
+      </div>
+      <p id="ma-notice" class="hidden mt-3 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl"></p>
+
+      <form id="ma-login-form" onsubmit="handleMemberLogin(event)" class="mt-4 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="username">Username</label>
+          <input type="text" id="ma-l-user" required autocomplete="username" autocapitalize="none" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="password_only">Password</label>
+          <input type="password" id="ma-l-pass" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl accent-btn text-xs sm:text-sm font-extrabold shadow-md" data-i18n="member_login_btn">Login</button>
+      </form>
+
+      <form id="ma-register-form" onsubmit="handleRegister(event)" class="hidden mt-4 space-y-3">
+        <p class="text-[11px] text-slate-500" data-i18n="register_hint">Fill in your details. An admin will review your request — you will appear in the member list once approved.</p>
+        <div class="flex items-center gap-4 p-3 rounded-2xl muted-box">
+          <img id="ma-photo-preview" src="" alt="Avatar" class="w-16 h-16 rounded-full object-cover border-2 border-indigo-400">
+          <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl accent-btn text-xs font-extrabold cursor-pointer">
+            <i class="fa-solid fa-camera"></i> <span data-i18n="upload_photo">Upload Photo</span>
+            <input type="file" accept="image/*" class="hidden" onchange="handleRegPhoto(event)">
+          </label>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_fullname">Full Name (English) *</label>
+            <input type="text" id="ma-r-name-en" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_name_bn">Full Name (বাংলা)</label>
+            <input type="text" id="ma-r-name-bn" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_phone">Phone</label>
+            <input type="tel" id="ma-r-phone" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_email">Email</label>
+            <input type="email" id="ma-r-email" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="th_blood">Blood</label>
+            <select id="ma-r-blood" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+              <option value="O+">O+</option><option value="O-">O-</option>
+              <option value="A+">A+</option><option value="A-">A-</option>
+              <option value="B+">B+</option><option value="B-">B-</option>
+              <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="username">Username</label>
+            <input type="text" id="ma-r-user" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" autocapitalize="none" autocomplete="username" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="password_only">Password</label>
+            <input type="password" id="ma-r-pass" required minlength="6" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="confirm_password">Confirm Password</label>
+            <input type="password" id="ma-r-pass2" required minlength="6" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+          </div>
+        </div>
+        <button type="submit" id="ma-r-submit" class="w-full py-2.5 rounded-xl accent-btn text-xs sm:text-sm font-extrabold shadow-md" data-i18n="register_btn">Submit Registration</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 0b. Member Profile Modal -->
+  <div id="member-profile-modal" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 overflow-y-auto hidden">
+    <div class="surface-card max-w-sm w-full p-6 shadow-2xl my-auto animate-fade">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="font-display font-extrabold text-lg text-slate-900" data-i18n="my_profile">My Profile</h3>
+        <button onclick="closeModal('member-profile-modal')" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-xs"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="mp-body" class="mt-4"></div>
+    </div>
+  </div>
 
   <!-- 1. Admin Login Modal -->
   <div id="login-modal" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 hidden">
@@ -1213,15 +1308,12 @@
       <form onsubmit="handleAdminLogin(event)" class="mt-4 space-y-3.5">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="username">Username</label>
-          <input type="text" id="login-user" required="" value="admin" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+          <input type="text" id="login-user" required="" autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="password">Password / PIN</label>
-          <input type="password" id="login-pass" required="" placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+          <input type="password" id="login-pass" required="" autocomplete="current-password" placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
         </div>
-        <p class="text-[11px] text-slate-500 bg-slate-100 px-3 py-2 rounded-xl">
-          <i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i> <span data-i18n="default_login_hint">Default localhost login: admin / 1234</span>
-        </p>
         <button type="submit" class="w-full py-2.5 rounded-xl accent-btn text-xs sm:text-sm font-extrabold shadow-md" data-i18n="login_btn">Login as Admin</button>
       </form>
     </div>
@@ -1240,7 +1332,7 @@
           <i class="fa-solid fa-cloud-arrow-up text-2xl text-indigo-500 mb-1.5"></i>
           <span class="text-xs sm:text-sm font-extrabold text-slate-800" data-i18n="drop_photos_hint">Drag &amp; drop photos or click to select</span>
           <span id="g-file-status" class="text-[11px] text-slate-500 mt-1">JPG, PNG, WebP</span>
-          <input type="file" id="g-files" accept="image/*" multiple="" class="hidden" onchange="updateFileStatus(this.files)" required="">
+          <input type="file" id="g-files" accept="image/*" multiple="" class="hidden" onchange="updateFileStatus(this.files)">
         </label>
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
@@ -1333,6 +1425,10 @@
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_fullname">Full Name *</label>
             <input type="text" id="m-name" required="" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_name_bn">Full Name (বাংলা)</label>
+            <input type="text" id="m-name-bn" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="th_id">Member ID</label>
@@ -1507,10 +1603,7 @@
 
   <!-- ==================== JAVASCRIPT APPLICATION ENGINE ==================== -->
   <script>
-    const DB_NAME = 'DMFC_Portal_DB_v4';
-    const DB_VERSION = 3;
-    let db = null;
-
+    
     // 100% Complete Bilingual Dictionary (English & বাংলা)
     const I18N = {
       en: {
@@ -1558,9 +1651,9 @@
         purpose_member: 'Membership Application', purpose_general: 'General Inquiry', purpose_charity: 'Charity Collaboration',
         send_message: 'Send Message',
         hidden_from_public: 'Hidden from Public',
-        username: 'Username', password: 'Password / PIN', default_login_hint: 'Default localhost login: admin / 1234', login_btn: 'Login as Admin',
+        username: 'Username', password: 'Password / PIN', login_btn: 'Login as Admin',
         drop_photos_hint: 'Drag & drop photos or click to select',
-        lbl_title: 'Title *', lbl_album: 'Album *', lbl_caption: 'Caption', lbl_location: 'Location *', lbl_fullname: 'Full Name *',
+        lbl_title: 'Title *', lbl_album: 'Album *', lbl_caption: 'Caption', lbl_location: 'Location *', lbl_fullname: 'Full Name (English) *', lbl_name_bn: 'Full Name (বাংলা)',
         upload_photo: 'Upload Photo', pin_top: 'Pin to Top', digital_id_title: 'Digital Member ID Card',
         print_id: 'Print ID Card', download: 'Download', cancel: 'Cancel', confirm: 'Confirm', save: 'Save',
         tab_visibility: 'Visibility & Theme', tab_branding: 'Branding & Address', tab_members: 'Members',
@@ -1611,15 +1704,28 @@
         purpose_member: 'সদস্য হওয়ার আবেদন', purpose_general: 'সাধারণ জিজ্ঞাসা', purpose_charity: 'মানবিক সহায়তা ও সহযোগিতা',
         send_message: 'মেসেজ পাঠান',
         hidden_from_public: 'পাবলিকের জন্য বন্ধ',
-        username: 'ইউজারনেম', password: 'পাসওয়ার্ড / পিন', default_login_hint: 'ডিফল্ট লোকালহোস্ট লগইন: admin / 1234', login_btn: 'অ্যাডমিন লগইন',
+        username: 'ইউজারনেম', password: 'পাসওয়ার্ড / পিন', login_btn: 'অ্যাডমিন লগইন',
         drop_photos_hint: 'ছবি ড্র্যাগ করে ছাড়ুন অথবা ক্লিক করে সিলেক্ট করুন',
-        lbl_title: 'শিরোনাম *', lbl_album: 'অ্যালবাম *', lbl_caption: 'ক্যাপশন', lbl_location: 'স্থান *', lbl_fullname: 'পূর্ণ নাম *',
+        lbl_title: 'শিরোনাম *', lbl_album: 'অ্যালবাম *', lbl_caption: 'ক্যাপশন', lbl_location: 'স্থান *', lbl_fullname: 'পূর্ণ নাম (ইংরেজি) *', lbl_name_bn: 'পূর্ণ নাম (বাংলা)',
         upload_photo: 'ছবি আপলোড', pin_top: 'শীর্ষে পিন করুন', digital_id_title: 'ডিজিটাল মেম্বার আইডি কার্ড',
         print_id: 'আইডি কার্ড প্রিন্ট', download: 'ডাউনলোড', cancel: 'বাতিল', confirm: 'নিশ্চিত করুন', save: 'সেভ করুন',
         tab_visibility: 'অন/অফ ও থিম', tab_branding: 'লোগো, কভার ও ঠিকানা', tab_members: 'মেম্বারসমূহ',
         tab_gallery: 'গ্যালারি', tab_events: 'ইভেন্টসমূহ', tab_notices: 'নোটিশসমূহ', tab_funds: 'ফান্ড হিসাব', tab_messages: 'মেসেজ ইনবক্স'
       }
     };
+
+    Object.assign(I18N.en, {
+      member_area: 'Member Area', tab_login: 'Login', tab_register: 'Register', member_login_btn: 'Login',
+      register_btn: 'Submit Registration', join_member: 'Register as Member', my_profile: 'My Profile',
+      password_only: 'Password', confirm_password: 'Confirm Password',
+      register_hint: 'Fill in your details. An admin will review your request — you will appear in the member list once approved.'
+    });
+    Object.assign(I18N.bn, {
+      member_area: 'মেম্বার এরিয়া', tab_login: 'লগইন', tab_register: 'রেজিস্টার', member_login_btn: 'লগইন করুন',
+      register_btn: 'রেজিস্ট্রেশন জমা দিন', join_member: 'মেম্বার হিসেবে রেজিস্টার', my_profile: 'আমার প্রোফাইল',
+      password_only: 'পাসওয়ার্ড', confirm_password: 'পাসওয়ার্ড নিশ্চিত করুন',
+      register_hint: 'আপনার তথ্য দিন। অ্যাডমিন যাচাই করে অনুমোদন দিলে আপনি মেম্বার তালিকায় যুক্ত হবেন।'
+    });
 
     const MODULE_META = [
       { key: 'hero', navKey: 'nav_hero', icon: 'fa-house', labelEn: 'Hero / Home Banner', labelBn: 'হিরো / হোম ব্যানার' },
@@ -1650,7 +1756,8 @@
 
     let state = {
       isAdmin: false,
-      adminPass: '1234',
+      member: null,
+      initialized: false,
       activeAdminTab: 'visibility',
       lang: 'en',
       theme: 'classic',
@@ -1708,7 +1815,7 @@
 
     function estLabel() {
       const yr = state.branding.estYear || '2005';
-      return state.lang === 'bn' ? `প্রতিষ্ঠিত: ${toBnDigits(yr)}` : `Est. ${yr}`;
+      return state.lang === 'bn' ? `প্রতিষ্ঠিত: ${localizeMonthText(yr)}` : `Est. ${yr}`;
     }
 
     // ==================== SVG ART GENERATORS (OFFLINE-SAFE) ====================
@@ -1786,66 +1893,149 @@
       };
     }
 
-    // ==================== INDEXEDDB PERSISTENCE ====================
-    function initDB() {
-      return new Promise((resolve) => {
-        if (!window.indexedDB) return resolve(null);
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const d = e.target.result;
-          if (!d.objectStoreNames.contains('portal')) d.createObjectStore('portal');
-        };
-        req.onsuccess = (e) => { db = e.target.result; resolve(db); };
-        req.onerror = () => resolve(null);
-      });
+    // ==================== SERVER API (Supabase via /api) ====================
+    const TOKEN_KEYS = { admin: 'dmfc_admin_token', member: 'dmfc_member_token' };
+    function getToken(kind) { try { return localStorage.getItem(TOKEN_KEYS[kind]) || ''; } catch (_) { return ''; } }
+    function setToken(kind, v) { try { v ? localStorage.setItem(TOKEN_KEYS[kind], v) : localStorage.removeItem(TOKEN_KEYS[kind]); } catch (_) {} }
+
+    async function api(path, body, kind) {
+      const headers = { 'Content-Type': 'application/json' };
+      const t = kind ? getToken(kind) : '';
+      if (t) headers.Authorization = 'Bearer ' + t;
+      let res;
+      try {
+        res = await fetch(path, { method: body === undefined ? 'GET' : 'POST', headers, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store' });
+      } catch (_) {
+        const err = new Error(state.lang === 'bn' ? 'সার্ভারের সাথে সংযোগ করা যাচ্ছে না' : 'Cannot reach the server');
+        err.network = true; throw err;
+      }
+      let data = {};
+      try { data = await res.json(); } catch (_) {}
+      if (!res.ok) {
+        const err = new Error(data.error || ('Error ' + res.status));
+        err.status = res.status; throw err;
+      }
+      return data;
     }
 
+    const RASTER_RE = /^data:image\/(jpeg|png|webp|gif);base64,/;
+    async function uploadImage(dataUrl, folder) {
+      if (!RASTER_RE.test(dataUrl || '')) return dataUrl;   // already a URL / generated SVG
+      const r = await api('/api/admin', { action: 'upload', dataUrl, folder }, 'admin');
+      return r.url;
+    }
+
+    function settingsPayload() { return { visibility: state.visibility, theme: state.theme, branding: state.branding }; }
+
+    // Admin changes are synced to the server (serialised so saves never overlap).
+    let saveChain = Promise.resolve();
     function persistState() {
-      const payload = {
-        adminPass: state.adminPass,
-        lang: state.lang,
-        theme: state.theme,
-        visibility: state.visibility,
-        branding: state.branding,
-        members: state.members,
-        gallery: state.gallery,
-        events: state.events,
-        notices: state.notices,
-        funds: state.funds,
-        messages: state.messages
-      };
-      return new Promise((resolve) => {
-        if (db) {
-          try {
-            const tx = db.transaction('portal', 'readwrite');
-            tx.objectStore('portal').put(payload, 'state_v3');
-            tx.oncomplete = () => resolve();
-            tx.onerror = () => { try { localStorage.setItem('dmfc_v3_fb', JSON.stringify(payload)); } catch (_) {} resolve(); };
-          } catch (_) { resolve(); }
-        } else {
-          try { localStorage.setItem('dmfc_v3_fb', JSON.stringify(payload)); } catch (_) {}
-          resolve();
-        }
+      if (!state.isAdmin) return Promise.resolve();
+      const payload = { action: 'save_all', settings: settingsPayload(), gallery: state.gallery, events: state.events, notices: state.notices, funds: state.funds };
+      const run = saveChain.then(() => api('/api/admin', payload, 'admin'));
+      saveChain = run.catch(() => {});
+      return run.catch(err => {
+        if (err.status === 401) adminSessionExpired();
+        else showToast((state.lang === 'bn' ? 'সেভ ব্যর্থ: ' : 'Save failed: ') + err.message, 'error');
+        throw err;
       });
     }
 
-    function loadState() {
-      return new Promise((resolve) => {
-        if (db) {
-          try {
-            const tx = db.transaction('portal', 'readonly');
-            const req = tx.objectStore('portal').get('state_v3');
-            req.onsuccess = () => resolve(req.result || null);
-            req.onerror = () => resolve(null);
-          } catch (_) { resolve(null); }
-        } else {
-          try {
-            const raw = localStorage.getItem('dmfc_v3_fb');
-            resolve(raw ? JSON.parse(raw) : null);
-          } catch (_) { resolve(null); }
-        }
-      });
+    function savePrefs() { try { localStorage.setItem('dmfc_lang', state.lang); } catch (_) {} }
+
+    function adminSessionExpired() {
+      setToken('admin', ''); state.isAdmin = false;
+      closeModal('admin-panel-modal');
+      loadPublicState().then(renderEverything);
+      showToast(state.lang === 'bn' ? 'সেশন শেষ — আবার লগইন করুন।' : 'Session expired — please log in again.', 'error');
     }
+
+    function approvedMembers() { return state.members.filter(m => (m.approval || 'approved') === 'approved'); }
+
+    function applySeed() {
+      const seed = getSeedData();
+      state.members = seed.members; state.gallery = seed.gallery; state.events = seed.events;
+      state.notices = seed.notices; state.funds = seed.funds; state.messages = [];
+    }
+
+    async function loadPublicState() {
+      try {
+        const d = await api('/api/state');
+        state.initialized = !!d.initialized;
+        if (d.initialized) {
+          const st = d.settings || {};
+          if (st.visibility) state.visibility = Object.assign(state.visibility, st.visibility);
+          if (st.theme) state.theme = st.theme;
+          if (st.branding) state.branding = Object.assign(state.branding, st.branding);
+          state.members = d.members; state.gallery = d.gallery; state.events = d.events;
+          state.notices = d.notices; state.funds = d.funds;
+        } else {
+          applySeed();
+          state.members = state.members.concat(d.members || []);
+        }
+        state.backendOk = true;
+      } catch (err) {
+        console.warn('Backend unavailable, showing demo data:', err.message);
+        applySeed(); state.backendOk = false;
+      }
+    }
+
+    async function loadAdminData() {
+      const d = await api('/api/admin', { action: 'list' }, 'admin');
+      state.members = d.members; state.messages = d.messages;
+    }
+
+    async function seedIfNeeded() {
+      if (state.initialized) return;
+      await api('/api/admin', {
+        action: 'seed', settings: settingsPayload(), gallery: state.gallery, events: state.events,
+        notices: state.notices, funds: state.funds, members: state.members.filter(m => !m.approval || m.approval === 'approved')
+      }, 'admin');
+      state.initialized = true;
+    }
+
+    async function restoreSession() {
+      if (getToken('admin')) {
+        try {
+          const me = await api('/api/me', undefined, 'admin');
+          if (me.role === 'admin') { state.isAdmin = true; await loadAdminData(); } else setToken('admin', '');
+        } catch (err) { if (err.status === 401) setToken('admin', ''); }
+      }
+      if (getToken('member')) {
+        try {
+          const me = await api('/api/me', undefined, 'member');
+          if (me.role === 'member') state.member = me.member; else setToken('member', '');
+        } catch (err) { if (err.status === 401) setToken('member', ''); }
+      }
+    }
+
+    // ==================== DATE LOCALISATION (English / বাংলা months) ====================
+    const MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+    const MONTHS_BN_SHORT = ['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টে','অক্টো','নভে','ডিসে'];
+    const MONTH_RE = /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/gi;
+    const MONTH_KEYS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+
+    // Free text such as "26 Feb 2005": swap English month names for Bangla ones and use Bangla digits.
+    function localizeMonthText(str) {
+      const t = String(str == null ? '' : str);
+      if (state.lang !== 'bn') return t;
+      return toBnDigits(t.replace(MONTH_RE, w => MONTHS_BN[MONTH_KEYS.indexOf(w.slice(0, 3).toLowerCase())]));
+    }
+    // ISO date (YYYY-MM-DD) -> "26 Feb 2005" / "২৬ ফেব্রুয়ারি ২০০৫"
+    function fmtDate(v) {
+      if (!v) return '';
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v));
+      if (!m) return localizeMonthText(v);
+      const mi = parseInt(m[2], 10) - 1, day = String(parseInt(m[3], 10));
+      return state.lang === 'bn' ? `${toBnDigits(day)} ${MONTHS_BN[mi]} ${toBnDigits(m[1])}` : `${day} ${MONTHS_EN[mi]} ${m[1]}`;
+    }
+    function monthShort(iso) {
+      const mi = parseInt(String(iso).slice(5, 7), 10) - 1;
+      if (isNaN(mi) || mi < 0 || mi > 11) return '';
+      return state.lang === 'bn' ? MONTHS_BN_SHORT[mi] : MONTHS_EN[mi];
+    }
+
 
     // ==================== BILINGUAL & BRANDING ENGINE ====================
     function applyLanguage() {
@@ -1862,6 +2052,7 @@
       document.getElementById('lang-toggle-text').textContent = state.lang === 'en' ? 'বাংলা' : 'EN';
       renderBranding();
       renderNavigation();
+      renderMemberNav();
       renderHeroStats();
       renderGallery();
       renderMembers();
@@ -1876,9 +2067,9 @@
 
     async function toggleLanguage() {
       state.lang = state.lang === 'en' ? 'bn' : 'en';
-      await persistState();
+      savePrefs();
       applyLanguage();
-      showToast(state.lang === 'bn' ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে' : 'Language switched to English', 'info');
+      showToast(state.lang === 'bn' ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে' : 'Language switched to English', 'info');
     }
 
     function applyTheme() {
@@ -1953,25 +2144,33 @@
       }
     }
 
-    function handleAdminLogin(e) {
+    async function handleAdminLogin(e) {
       e.preventDefault();
       const u = document.getElementById('login-user').value.trim();
-      const p = document.getElementById('login-pass').value.trim();
-      if (u === 'admin' && p === state.adminPass) {
+      const p = document.getElementById('login-pass').value;
+      try {
+        const r = await api('/api/login', { kind: 'admin', username: u, password: p });
+        setToken('admin', r.token);
         state.isAdmin = true;
+        await seedIfNeeded();
+        await loadAdminData();
         closeModal('login-modal');
-        applyAdminAndVisibility();
+        renderEverything();
         openAdminPanel('visibility');
-        showToast(state.lang === 'bn' ? 'অ্যাডমিন লগইন সফল হয়েছে!' : 'Logged in as Admin!');
-      } else {
-        showToast(state.lang === 'bn' ? 'ইউজারনেম বা পাসওয়ার্ড ভুল!' : 'Invalid username or password!', 'error');
+        showToast(state.lang === 'bn' ? 'অ্যাডমিন লগইন সফল হয়েছে!' : 'Logged in as Admin!');
+      } catch (err) {
+        setToken('admin', ''); state.isAdmin = false;
+        showToast(err.status === 401 ? (state.lang === 'bn' ? 'ইউজারনেম বা পাসওয়ার্ড ভুল!' : 'Invalid username or password!') : err.message, 'error');
       }
     }
 
-    function logoutAdmin() {
+    async function logoutAdmin() {
+      setToken('admin', '');
       state.isAdmin = false;
+      state.messages = [];
       closeModal('admin-panel-modal');
-      applyAdminAndVisibility();
+      await loadPublicState();
+      renderEverything();
       showToast(state.lang === 'bn' ? 'লগআউট সফল — পাবলিক ভিউ চালু।' : 'Logged out — Public View active.', 'info');
     }
 
@@ -2013,6 +2212,7 @@
       document.getElementById('hero-countdown-wrapper').classList.toggle('hidden', !state.isAdmin && !state.visibility.events);
 
       renderNavigation();
+      renderMemberNav();
       renderHeroStats();
     }
 
@@ -2075,7 +2275,7 @@
         return `
           <button onclick="switchAdminTab('${t.id}')" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-between gap-2 whitespace-nowrap transition ${active ? 'accent-btn shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
             <span class="flex items-center gap-2"><i class="fa-solid ${t.icon} w-4 text-center"></i> ${dict[t.i18n]}</span>
-            ${t.id === 'messages' && unread > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] bg-rose-500 text-white">${toBnDigits(unread)}</span>` : ''}
+            ${(() => { const c = t.id === 'messages' ? unread : t.id === 'members' ? state.members.filter(m => m.approval === 'pending').length : 0; return c > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] bg-rose-500 text-white">${toBnDigits(c)}</span>` : ''; })()}
           </button>
         `;
       }).join('');
@@ -2122,12 +2322,9 @@
               </div>
             </div>
 
-            <div class="pt-4 border-t border-slate-200 space-y-2.5">
-              <h4 class="text-sm font-extrabold text-slate-900">${bn ? 'অ্যাডমিন পাসওয়ার্ড পরিবর্তন' : 'Change Admin Password'}</h4>
-              <form onsubmit="handleChangePassword(event)" class="flex gap-2 max-w-sm">
-                <input type="password" id="new-admin-pass" required minlength="4" placeholder="${bn ? 'নতুন পাসওয়ার্ড / পিন' : 'New Password / PIN'}" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
-                <button type="submit" class="px-4 py-2 rounded-xl accent-btn text-xs font-extrabold">${bn ? 'সেভ করুন' : 'Save'}</button>
-              </form>
+            <div class="pt-4 border-t border-slate-200 space-y-1.5">
+              <h4 class="text-sm font-extrabold text-slate-900">${bn ? 'অ্যাডমিন পাসওয়ার্ড' : 'Admin Password'}</h4>
+              <p class="text-xs text-slate-500">${bn ? 'অ্যাডমিন ইউজারনেম ও পাসওয়ার্ড Vercel-এর Environment Variables (ADMIN_USERNAME, ADMIN_PASSWORD) থেকে নিয়ন্ত্রিত হয়। পরিবর্তন করতে সেখানে আপডেট করে রিডিপ্লয় করুন।' : 'The admin username and password are controlled by the Vercel environment variables ADMIN_USERNAME and ADMIN_PASSWORD. To change them, update them in Vercel and redeploy.'}</p>
             </div>
           </div>
         `;
@@ -2230,22 +2427,50 @@
           </form>
         `;
       } else if (tab === 'members') {
+        const pending = state.members.filter(m => m.approval === 'pending');
+        const rest = state.members.filter(m => m.approval !== 'pending');
+        const nameLine = (m) => {
+          const n = (m.name && typeof m.name === 'object') ? m.name : { en: m.name || '', bn: '' };
+          return `${esc(tVal(n))}${n.bn && n.en && state.lang === 'en' ? ` <span class="text-slate-400 font-semibold">/ ${esc(n.bn)}</span>` : ''}`;
+        };
         box.innerHTML = `
+          ${pending.length ? `
+            <div class="mb-5 p-4 rounded-2xl border-2 border-amber-300 bg-amber-50/70 space-y-2.5">
+              <h4 class="text-sm font-extrabold text-amber-900"><i class="fa-solid fa-user-clock mr-1"></i> ${bn ? 'অনুমোদনের অপেক্ষায়' : 'Pending Approval'} (${toBnDigits(pending.length)})</h4>
+              ${pending.map(m => `
+                <div class="p-3 rounded-2xl bg-white border border-amber-200 flex items-center justify-between gap-3 flex-wrap">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="${memberPhoto(m)}" class="w-11 h-11 rounded-full object-cover shrink-0" />
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold text-slate-900 truncate">${nameLine(m)}</p>
+                      <p class="text-[11px] text-slate-500">${esc(m.blood)} • ${esc(toBnDigits(m.phone))}${m.email ? ' • ' + esc(m.email) : ''}</p>
+                      <p class="text-[10px] text-slate-400">@${esc(m.username)} • ${esc(fmtDate(m.joined))}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="setMemberApproval('${m.id}', 'approved')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold"><i class="fa-solid fa-check mr-1"></i>${bn ? 'অনুমোদন' : 'Approve'}</button>
+                    <button onclick="setMemberApproval('${m.id}', 'rejected')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-600 text-xs font-extrabold"><i class="fa-solid fa-xmark mr-1"></i>${bn ? 'বাতিল' : 'Reject'}</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>` : ''}
           <div class="flex items-center justify-between mb-3">
-            <h4 class="text-sm font-extrabold text-slate-900">${bn ? 'সকল মেম্বার পরিচালনা' : 'Manage Members'} (${toBnDigits(state.members.length)})</h4>
+            <h4 class="text-sm font-extrabold text-slate-900">${bn ? 'সকল মেম্বার পরিচালনা' : 'Manage Members'} (${toBnDigits(rest.length)})</h4>
             <button onclick="openMemberModal()" class="px-3.5 py-2 rounded-xl accent-btn text-xs font-extrabold"><i class="fa-solid fa-user-plus mr-1"></i> ${bn ? 'নতুন মেম্বার' : 'Add Member'}</button>
           </div>
           <div class="space-y-2">
-            ${state.members.map(m => `
+            ${rest.map(m => `
               <div class="p-3 rounded-2xl muted-box flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                  <img src="${m.photo}" class="w-10 h-10 rounded-full object-cover shrink-0" />
+                  <img src="${memberPhoto(m)}" class="w-10 h-10 rounded-full object-cover shrink-0" />
                   <div class="min-w-0">
-                    <p class="text-xs font-extrabold text-slate-900 truncate">${esc(tVal(m.name))} <span class="text-indigo-500 font-mono">(${esc(m.code)})</span></p>
+                    <p class="text-xs font-extrabold text-slate-900 truncate">${nameLine(m)} <span class="text-indigo-500 font-mono">(${esc(m.code)})</span>
+                      ${m.approval === 'rejected' ? `<span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700">${bn ? 'বাতিল' : 'Rejected'}</span>` : ''}</p>
                     <p class="text-[11px] text-slate-500">${esc(tVal(ROLE_LABELS[m.role] || m.role))} • ${esc(m.blood)} • ${esc(m.phone)}</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
+                  ${m.approval === 'rejected' ? `<button onclick="setMemberApproval('${m.id}', 'approved')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 text-xs font-bold" title="${bn ? 'অনুমোদন' : 'Approve'}"><i class="fa-solid fa-check"></i></button>` : ''}
                   <button onclick="openMemberModal('${m.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-600 text-xs font-bold"><i class="fa-solid fa-pen"></i></button>
                   <button onclick="deleteMember('${m.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-600 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
                 </div>
@@ -2266,7 +2491,7 @@
                   <img src="${g.image}" class="w-14 h-12 rounded-xl object-cover shrink-0" />
                   <div class="min-w-0">
                     <p class="text-xs font-extrabold text-slate-900 truncate">${esc(tVal(g.title))}</p>
-                    <p class="text-[10px] text-indigo-500 font-bold">${esc(tVal(ALBUM_LABELS[g.album] || g.album))} • ${esc(g.date)}</p>
+                    <p class="text-[10px] text-indigo-500 font-bold">${esc(tVal(ALBUM_LABELS[g.album] || g.album))} • ${esc(fmtDate(g.date))}</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -2288,7 +2513,7 @@
               <div class="p-3 rounded-2xl muted-box flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <p class="text-xs font-extrabold text-slate-900 truncate">${esc(tVal(ev.title))}</p>
-                  <p class="text-[11px] text-slate-500">${esc(ev.date)} • ${esc(tVal(ev.location))}</p>
+                  <p class="text-[11px] text-slate-500">${esc(fmtDate(ev.date))} • ${esc(tVal(ev.location))}</p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button onclick="openEventModal('${ev.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-600 text-xs font-bold"><i class="fa-solid fa-pen"></i></button>
@@ -2309,7 +2534,7 @@
               <div class="p-3 rounded-2xl muted-box flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <p class="text-xs font-extrabold text-slate-900 truncate">${n.pinned ? '📌 ' : ''}${esc(tVal(n.title))}</p>
-                  <p class="text-[11px] text-slate-500">${esc(n.category)} • ${esc(n.date)}</p>
+                  <p class="text-[11px] text-slate-500">${esc(n.category)} • ${esc(fmtDate(n.date))}</p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button onclick="openNoticeModal('${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-600 text-xs font-bold"><i class="fa-solid fa-pen"></i></button>
@@ -2330,7 +2555,7 @@
               <div class="p-3 rounded-2xl muted-box flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <p class="text-xs font-extrabold text-slate-900 truncate">${esc(tVal(f.desc))}</p>
-                  <p class="text-[11px] font-bold ${f.type === 'IN' ? 'text-emerald-600' : 'text-rose-500'}">${f.type === 'IN' ? '+' : '-'}৳${toBnDigits(Number(f.amount).toLocaleString())} • ${esc(f.date)}</p>
+                  <p class="text-[11px] font-bold ${f.type === 'IN' ? 'text-emerald-600' : 'text-rose-500'}">${f.type === 'IN' ? '+' : '-'}৳${toBnDigits(Number(f.amount).toLocaleString())} • ${esc(fmtDate(f.date))}</p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button onclick="openFundModal('${f.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-600 text-xs font-bold"><i class="fa-solid fa-pen"></i></button>
@@ -2350,7 +2575,7 @@
                   <span class="font-extrabold text-xs text-slate-900">${esc(m.name)}</span>
                   <span class="text-[10px] font-bold text-indigo-500">${esc(m.purpose)}</span>
                 </div>
-                <p class="text-[11px] text-slate-500">${esc(m.contact)} • ${esc(m.date)}</p>
+                <p class="text-[11px] text-slate-500">${esc(m.contact)} • ${esc(fmtDate(m.date))}</p>
                 <p class="text-xs text-slate-700">${esc(m.message)}</p>
                 <div class="flex justify-end gap-2 pt-1">
                   ${!m.read ? `<button onclick="markMsgRead('${m.id}')" class="text-[11px] font-bold text-emerald-600 hover:underline">${bn ? 'পড়া হয়েছে' : 'Mark Read'}</button>` : ''}
@@ -2370,24 +2595,18 @@
       showToast(state.lang === 'bn' ? (isOn ? 'সেকশন চালু করা হয়েছে' : 'সেকশন বন্ধ করা হয়েছে') : `Section ${isOn ? 'enabled' : 'hidden'} for public.`, 'info');
     }
 
-    async function handleChangePassword(e) {
-      e.preventDefault();
-      const np = document.getElementById('new-admin-pass').value.trim();
-      if (np.length < 4) return;
-      state.adminPass = np;
-      await persistState();
-      document.getElementById('new-admin-pass').value = '';
-      showToast(state.lang === 'bn' ? 'পাসওয়ার্ড আপডেট হয়েছে!' : 'Admin password updated!');
-    }
 
     async function handleLogoUpload(e) {
       const f = e.target.files[0];
       if (!f) return;
-      state.branding.logo = await compressImg(f, 320, 0.85);
-      await persistState();
-      renderBranding();
-      renderAdminTabContent();
-      showToast(state.lang === 'bn' ? 'লোগো আপলোড হয়েছে!' : 'Organization logo uploaded!');
+      try {
+        showToast(state.lang === 'bn' ? 'আপলোড হচ্ছে…' : 'Uploading…', 'info');
+        state.branding.logo = await uploadImage(await compressImg(f, 320, 0.85), 'branding');
+        await persistState();
+        renderBranding();
+        renderAdminTabContent();
+        showToast(state.lang === 'bn' ? 'লোগো আপলোড হয়েছে!' : 'Organization logo uploaded!');
+      } catch (err) { showToast(err.message, 'error'); }
     }
 
     async function resetLogo() {
@@ -2400,11 +2619,14 @@
     async function handleCoverUpload(e) {
       const f = e.target.files[0];
       if (!f) return;
-      state.branding.coverPhoto = await compressImg(f, 1600, 0.82);
-      await persistState();
-      renderBranding();
-      renderAdminTabContent();
-      showToast(state.lang === 'bn' ? 'কভার ফটো আপডেট হয়েছে!' : 'Hero cover photo updated!');
+      try {
+        showToast(state.lang === 'bn' ? 'আপলোড হচ্ছে…' : 'Uploading…', 'info');
+        state.branding.coverPhoto = await uploadImage(await compressImg(f, 1600, 0.82), 'branding');
+        await persistState();
+        renderBranding();
+        renderAdminTabContent();
+        showToast(state.lang === 'bn' ? 'কভার ফটো আপডেট হয়েছে!' : 'Hero cover photo updated!');
+      } catch (err) { showToast(err.message, 'error'); }
     }
 
     async function resetCover() {
@@ -2442,7 +2664,7 @@
       const bn = state.lang === 'bn';
       const stats = [];
       if (state.isAdmin || state.visibility.members) {
-        stats.push({ icon: 'fa-users', val: toBnDigits(state.members.length), label: bn ? 'মোট মেম্বার' : 'Active Members' });
+        stats.push({ icon: 'fa-users', val: toBnDigits(approvedMembers().length), label: bn ? 'মোট মেম্বার' : 'Active Members' });
       }
       if (state.isAdmin || state.visibility.gallery) {
         stats.push({ icon: 'fa-images', val: toBnDigits(state.gallery.length), label: bn ? 'ইভেন্ট ছবি' : 'Event Photos' });
@@ -2474,7 +2696,7 @@
         return;
       }
       document.getElementById('cd-event-title').textContent = tVal(next.title);
-      document.getElementById('cd-event-meta').textContent = `${toBnDigits(next.date)} • ${tVal(next.location)}`;
+      document.getElementById('cd-event-meta').textContent = `${fmtDate(next.date)} • ${tVal(next.location)}`;
       const diff = Math.max(0, new Date(next.date + 'T09:00:00') - new Date());
       document.getElementById('cd-days').textContent = toBnDigits(String(Math.floor(diff / 86400000)).padStart(2, '0'));
       document.getElementById('cd-hours').textContent = toBnDigits(String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0'));
@@ -2526,13 +2748,11 @@
         document.getElementById('g-album').value = g.album;
         document.getElementById('g-date').value = g.date;
         document.getElementById('g-caption').value = tVal(g.caption);
-        document.getElementById('g-files').required = false;
         dz.classList.add('opacity-70');
         document.getElementById('g-file-status').textContent = state.lang === 'bn' ? 'ঐচ্ছিক: নতুন ছবি দিলে আগেরটি বদলে যাবে' : 'Optional: select file to replace image';
       } else {
         document.getElementById('g-edit-id').value = '';
         document.getElementById('g-date').value = new Date().toISOString().slice(0, 10);
-        document.getElementById('g-files').required = true;
         dz.classList.remove('opacity-70');
         document.getElementById('g-file-status').textContent = 'JPG, PNG, WebP';
       }
@@ -2545,37 +2765,61 @@
 
     async function handleSaveGallery(e) {
       e.preventDefault();
+      const bn = state.lang === 'bn';
+      const btn = document.getElementById('g-submit-btn');
       const editId = document.getElementById('g-edit-id').value;
-      const files = document.getElementById('g-files').files;
+      const files = Array.from(document.getElementById('g-files').files || []);
       const title = document.getElementById('g-title').value.trim();
       const album = document.getElementById('g-album').value;
       const date = document.getElementById('g-date').value;
       const caption = document.getElementById('g-caption').value.trim();
 
-      if (editId) {
-        const idx = state.gallery.findIndex(x => x.id === editId);
-        if (idx !== -1) {
-          let img = state.gallery[idx].image;
-          if (files.length) img = await compressImg(files[0], 1200, 0.82);
-          state.gallery[idx] = { ...state.gallery[idx], title, album, date, caption, image: img };
-        }
-      } else {
-        if (!files.length) return;
-        for (let i = 0; i < files.length; i++) {
-          const dataUrl = await compressImg(files[i], 1200, 0.82);
-          state.gallery.unshift({
-            id: 'g_' + Date.now() + '_' + i,
-            title: files.length > 1 ? `${title} #${i + 1}` : title,
-            album, date, caption, image: dataUrl
-          });
-        }
+      if (!editId && !files.length) {
+        showToast(bn ? 'অন্তত একটি ছবি সিলেক্ট করুন' : 'Please choose at least one photo', 'error');
+        return;
       }
-      await persistState();
-      closeModal('gallery-modal');
-      renderGallery();
-      renderHeroStats();
-      if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) renderAdminTabContent();
-      showToast(state.lang === 'bn' ? 'গ্যালারি আপডেট হয়েছে!' : 'Gallery updated!');
+      const backup = state.gallery;
+      const label = btn.textContent;
+      btn.disabled = true;
+      try {
+        if (editId) {
+          const idx = state.gallery.findIndex(x => x.id === editId);
+          if (idx !== -1) {
+            let img = state.gallery[idx].image;
+            if (files.length) {
+              btn.textContent = bn ? 'আপলোড হচ্ছে…' : 'Uploading…';
+              img = await uploadImage(await compressImg(files[0], 1200, 0.82), 'gallery');
+            }
+            state.gallery = state.gallery.map((g, i) => i === idx ? { ...g, title, album, date, caption, image: img } : g);
+          }
+        } else {
+          const added = [];
+          for (let i = 0; i < files.length; i++) {
+            btn.textContent = (bn ? 'আপলোড হচ্ছে ' : 'Uploading ') + toBnDigits(`${i + 1}/${files.length}`) + '…';
+            const url = await uploadImage(await compressImg(files[i], 1200, 0.82), 'gallery');
+            added.push({
+              id: 'g_' + Date.now().toString(36) + '_' + i + Math.random().toString(36).slice(2, 6),
+              title: files.length > 1 ? `${title} #${i + 1}` : title,
+              album, date, caption, image: url
+            });
+          }
+          state.gallery = [...added, ...state.gallery];
+        }
+        btn.textContent = bn ? 'সেভ হচ্ছে…' : 'Saving…';
+        await persistState();
+        closeModal('gallery-modal');
+        renderGallery();
+        renderHeroStats();
+        if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) renderAdminTabContent();
+        showToast(bn ? 'গ্যালারি আপডেট হয়েছে!' : 'Gallery updated!');
+      } catch (err) {
+        state.gallery = backup;
+        if (!state.isAdmin) showToast(bn ? 'অ্যাডমিন লগইন প্রয়োজন' : 'Admin login required', 'error');
+        else if (!err.status || err.status !== 401) showToast((bn ? 'আপলোড ব্যর্থ: ' : 'Upload failed: ') + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = label;
+      }
     }
 
     function deleteGalleryPhoto(id) {
@@ -2598,7 +2842,7 @@
       document.getElementById('lb-album').textContent = tVal(ALBUM_LABELS[g.album] || g.album);
       document.getElementById('lb-title').textContent = tVal(g.title);
       document.getElementById('lb-caption').textContent = tVal(g.caption);
-      document.getElementById('lb-date').textContent = toBnDigits(g.date);
+      document.getElementById('lb-date').textContent = fmtDate(g.date);
       openModal('lightbox-modal');
     }
 
@@ -2634,7 +2878,7 @@
       const q = document.getElementById('member-search').value.toLowerCase().trim();
       const role = document.getElementById('member-role-filter').value;
       const blood = document.getElementById('member-blood-filter').value;
-      return state.members
+      return approvedMembers()
         .filter(m => {
           const nm = tVal(m.name).toLowerCase();
           const matchQ = nm.includes(q) || (m.code || '').toLowerCase().includes(q) || m.phone.toLowerCase().includes(q);
@@ -2669,7 +2913,7 @@
 
       grid.innerHTML = list.map(m => `
         <div onclick="openIDCard('${m.id}')" class="cursor-pointer muted-box rounded-2xl p-4 flex items-center gap-4 hover:border-indigo-400 transition group">
-          <img src="${m.photo}" alt="${esc(tVal(m.name))}" class="w-16 h-16 rounded-full object-cover border-2 border-indigo-400 shrink-0 group-hover:scale-105 transition" />
+          <img src="${memberPhoto(m)}" alt="${esc(tVal(m.name))}" class="w-16 h-16 rounded-full object-cover border-2 border-indigo-400 shrink-0 group-hover:scale-105 transition" />
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-2">
               <h4 class="font-extrabold text-sm text-slate-900 truncate">${esc(tVal(m.name))}</h4>
@@ -2686,7 +2930,7 @@
           <td class="py-3 px-4 font-mono font-extrabold text-indigo-600 whitespace-nowrap">${esc(m.code)}</td>
           <td class="py-3 px-4">
             <div class="flex items-center gap-2.5">
-              <img src="${m.photo}" alt="${esc(tVal(m.name))}" class="w-8 h-8 rounded-full object-cover shrink-0" />
+              <img src="${memberPhoto(m)}" alt="${esc(tVal(m.name))}" class="w-8 h-8 rounded-full object-cover shrink-0" />
               <span class="font-bold text-slate-900">${esc(tVal(m.name))}</span>
             </div>
           </td>
@@ -2696,12 +2940,17 @@
             <div class="font-semibold text-slate-800">${esc(toBnDigits(m.phone))}</div>
             <div class="text-[11px] text-slate-500">${esc(m.email || '')}</div>
           </td>
-          <td class="py-3 px-4 text-slate-500 whitespace-nowrap">${esc(toBnDigits(m.joined))}</td>
+          <td class="py-3 px-4 text-slate-500 whitespace-nowrap">${esc(fmtDate(m.joined))}</td>
           <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-700">${m.status === 'Alumni' ? I18N[state.lang].status_alumni : I18N[state.lang].status_active}</span></td>
         </tr>
       `).join('');
     }
 
+    function nextMemberNumber() {
+      let max = 0;
+      state.members.forEach(m => { const r = /(\d+)\s*$/.exec(m.code || ''); if (r) max = Math.max(max, parseInt(r[1], 10)); });
+      return max + 1;
+    }
     let tempMemberPhoto = '';
     function openMemberModal(editId = null) {
       document.getElementById('member-form').reset();
@@ -2709,7 +2958,8 @@
         const m = state.members.find(x => x.id === editId);
         if (!m) return;
         document.getElementById('m-id').value = m.id;
-        document.getElementById('m-name').value = tVal(m.name);
+        document.getElementById('m-name').value = (m.name && typeof m.name === 'object') ? (m.name.en || '') : (m.name || '');
+        document.getElementById('m-name-bn').value = (m.name && typeof m.name === 'object') ? (m.name.bn || '') : '';
         document.getElementById('m-code').value = m.code;
         document.getElementById('m-role').value = m.role;
         document.getElementById('m-blood').value = m.blood;
@@ -2717,10 +2967,10 @@
         document.getElementById('m-email').value = m.email || '';
         document.getElementById('m-joined').value = m.joined || '';
         document.getElementById('m-status').value = m.status || 'Active';
-        tempMemberPhoto = m.photo;
+        tempMemberPhoto = memberPhoto(m);
       } else {
         document.getElementById('m-id').value = '';
-        document.getElementById('m-code').value = `DMFC-${String(state.members.length + 1).padStart(3, '0')}`;
+        document.getElementById('m-code').value = `DMFC-${String(nextMemberNumber()).padStart(3, '0')}`;
         document.getElementById('m-joined').value = new Date().toISOString().slice(0, 10);
         tempMemberPhoto = makeAvatarSVG('DM', '#4f46e5', '#0ea5e9');
       }
@@ -2737,11 +2987,12 @@
 
     async function handleSaveMember(e) {
       e.preventDefault();
+      const bn = state.lang === 'bn';
       const id = document.getElementById('m-id').value;
-      const obj = {
-        id: id || 'm_' + Date.now(),
+      const member = {
+        id: id || undefined,
         code: document.getElementById('m-code').value.trim(),
-        name: document.getElementById('m-name').value.trim(),
+        name: { en: document.getElementById('m-name').value.trim(), bn: document.getElementById('m-name-bn').value.trim() },
         role: document.getElementById('m-role').value,
         blood: document.getElementById('m-blood').value,
         phone: document.getElementById('m-phone').value.trim(),
@@ -2750,31 +3001,48 @@
         status: document.getElementById('m-status').value,
         photo: tempMemberPhoto
       };
-      if (id) {
-        const idx = state.members.findIndex(x => x.id === id);
-        if (idx !== -1) state.members[idx] = obj;
-      } else {
-        state.members.unshift(obj);
-      }
-      await persistState();
-      closeModal('member-modal');
-      renderMembers();
-      renderHeroStats();
-      if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) renderAdminTabContent();
-      showToast(state.lang === 'bn' ? 'মেম্বার সেভ হয়েছে!' : 'Member saved!');
+      const btn = e.target.querySelector('button[type=submit]');
+      btn.disabled = true;
+      try {
+        const r = await api('/api/admin', { action: 'member_save', member }, 'admin');
+        const idx = state.members.findIndex(x => x.id === r.member.id);
+        if (idx !== -1) state.members[idx] = r.member; else state.members.unshift(r.member);
+        closeModal('member-modal');
+        renderMembers();
+        renderHeroStats();
+        renderAdminTabs();
+        if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) renderAdminTabContent();
+        showToast(bn ? 'মেম্বার সেভ হয়েছে!' : 'Member saved!');
+      } catch (err) {
+        if (err.status === 401) adminSessionExpired(); else showToast(err.message, 'error');
+      } finally { btn.disabled = false; }
     }
 
     function deleteMember(id) {
       const m = state.members.find(x => x.id === id);
       if (!m) return;
       askConfirm(state.lang === 'bn' ? 'মেম্বার ডিলিট' : 'Delete Member', state.lang === 'bn' ? `${tVal(m.name)}-কে তালিকা থেকে মুছে ফেলবেন?` : `Remove ${tVal(m.name)} from the organization?`, async () => {
-        state.members = state.members.filter(x => x.id !== id);
-        await persistState();
-        renderMembers();
-        renderHeroStats();
-        if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) renderAdminTabContent();
-        showToast(state.lang === 'bn' ? 'মেম্বার মুছে ফেলা হয়েছে।' : 'Member removed.', 'info');
+        try {
+          await api('/api/admin', { action: 'member_delete', id }, 'admin');
+          state.members = state.members.filter(x => x.id !== id);
+          renderMembers();
+          renderHeroStats();
+          renderAdminTabs();
+          if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) renderAdminTabContent();
+          showToast(state.lang === 'bn' ? 'মেম্বার মুছে ফেলা হয়েছে।' : 'Member removed.', 'info');
+        } catch (err) { showToast(err.message, 'error'); }
       });
+    }
+
+    async function setMemberApproval(id, approval) {
+      try {
+        const r = await api('/api/admin', { action: 'member_approval', id, approval }, 'admin');
+        const idx = state.members.findIndex(x => x.id === id);
+        if (idx !== -1) state.members[idx] = r.member;
+        renderMembers(); renderHeroStats(); renderAdminTabs(); renderAdminTabContent();
+        const bn = state.lang === 'bn';
+        showToast(approval === 'approved' ? (bn ? 'মেম্বার অনুমোদিত হয়েছে!' : 'Member approved!') : approval === 'rejected' ? (bn ? 'আবেদন বাতিল করা হয়েছে।' : 'Application rejected.') : (bn ? 'অপেক্ষমাণ করা হয়েছে।' : 'Moved back to pending.'), 'info');
+      } catch (err) { showToast(err.message, 'error'); }
     }
 
     function openIDCard(id) {
@@ -2783,13 +3051,13 @@
       document.getElementById('idc-org-name').textContent = tVal(state.branding.orgName);
       document.getElementById('idc-est').textContent = estLabel();
       document.getElementById('idc-code').textContent = m.code;
-      document.getElementById('idc-photo').src = m.photo;
+      document.getElementById('idc-photo').src = memberPhoto(m);
       document.getElementById('idc-name').textContent = tVal(m.name);
       document.getElementById('idc-role').textContent = tVal(ROLE_LABELS[m.role] || m.role);
       document.getElementById('idc-blood').textContent = m.blood;
       document.getElementById('idc-phone').textContent = toBnDigits(m.phone);
       document.getElementById('idc-email').textContent = m.email || '-';
-      document.getElementById('idc-joined').textContent = toBnDigits(m.joined || '-');
+      document.getElementById('idc-joined').textContent = m.joined ? fmtDate(m.joined) : '-';
       document.getElementById('idc-address').textContent = tVal(state.branding.address);
 
       document.getElementById('idc-edit-btn').onclick = () => { closeModal('idcard-modal'); openMemberModal(m.id); };
@@ -2842,7 +3110,7 @@
             <td style="border:1px solid #cbd5e1;padding:7px;">${esc(tVal(ROLE_LABELS[m.role] || m.role))}</td>
             <td style="border:1px solid #cbd5e1;padding:7px;"><b>${esc(m.blood)}</b></td>
             <td style="border:1px solid #cbd5e1;padding:7px;">${esc(m.phone)}</td>
-            <td style="border:1px solid #cbd5e1;padding:7px;">${esc(m.joined)}</td>
+            <td style="border:1px solid #cbd5e1;padding:7px;">${esc(fmtDate(m.joined))}</td>
           </tr>`).join('')}</tbody>
         </table>`;
       pz.classList.remove('hidden');
@@ -2857,7 +3125,7 @@
         <div class="muted-box rounded-2xl p-4 flex items-start justify-between gap-3">
           <div class="flex items-start gap-3">
             <div class="px-3 py-2 rounded-xl accent-btn text-center shrink-0">
-              <span class="block text-[10px] font-bold uppercase">${toBnDigits(ev.date.slice(5, 7))}</span>
+              <span class="block text-[10px] font-bold uppercase">${esc(monthShort(ev.date))}</span>
               <span class="block text-base font-extrabold leading-none">${toBnDigits(ev.date.slice(8, 10))}</span>
             </div>
             <div>
@@ -2936,7 +3204,7 @@
             <div class="flex items-center gap-2">
               ${n.pinned ? '<i class="fa-solid fa-thumbtack text-amber-500 text-xs"></i>' : ''}
               <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-500/15 text-indigo-600">${esc(n.category)}</span>
-              <span class="text-[10px] text-slate-400">${esc(toBnDigits(n.date))}</span>
+              <span class="text-[10px] text-slate-400">${esc(fmtDate(n.date))}</span>
             </div>
             <div class="admin-only ${state.isAdmin ? '' : 'hidden'} flex items-center gap-1.5">
               <button onclick="openNoticeModal('${n.id}')" class="text-indigo-500 hover:text-indigo-700 text-xs"><i class="fa-solid fa-pen"></i></button>
@@ -3015,7 +3283,7 @@
       document.getElementById('fund-total-out').textContent = `৳${toBnDigits(totalOut.toLocaleString())}`;
       document.getElementById('funds-tbody').innerHTML = state.funds.length ? state.funds.map(f => `
         <tr>
-          <td class="py-3 px-4 text-slate-500 whitespace-nowrap">${esc(toBnDigits(f.date))}</td>
+          <td class="py-3 px-4 text-slate-500 whitespace-nowrap">${esc(fmtDate(f.date))}</td>
           <td class="py-3 px-4 font-bold text-slate-800">${esc(tVal(f.desc))}</td>
           <td class="py-3 px-4">
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${f.type === 'IN' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
@@ -3088,34 +3356,197 @@
 
     async function handleContactSubmit(e) {
       e.preventDefault();
-      state.messages.unshift({
-        id: 'msg_' + Date.now(),
-        name: document.getElementById('ct-name').value.trim(),
-        contact: document.getElementById('ct-contact').value.trim(),
-        purpose: document.getElementById('ct-purpose').value,
-        message: document.getElementById('ct-message').value.trim(),
-        date: new Date().toISOString().slice(0, 10),
-        read: false
-      });
-      await persistState();
-      e.target.reset();
-      showToast(state.lang === 'bn' ? 'মেসেজ সফলভাবে পাঠানো হয়েছে!' : 'Message sent successfully!');
+      const form = e.target;
+      try {
+        await api('/api/contact', {
+          name: document.getElementById('ct-name').value.trim(),
+          contact: document.getElementById('ct-contact').value.trim(),
+          purpose: document.getElementById('ct-purpose').value,
+          message: document.getElementById('ct-message').value.trim()
+        });
+        form.reset();
+        showToast(state.lang === 'bn' ? 'মেসেজ সফলভাবে পাঠানো হয়েছে!' : 'Message sent successfully!');
+      } catch (err) { showToast(err.message, 'error'); }
     }
 
     async function markMsgRead(id) {
-      const m = state.messages.find(x => x.id === id);
-      if (m) m.read = true;
-      await persistState();
-      renderAdminTabs();
-      renderAdminTabContent();
+      try {
+        await api('/api/admin', { action: 'message_read', id }, 'admin');
+        const m = state.messages.find(x => x.id === id);
+        if (m) m.read = true;
+        renderAdminTabs();
+        renderAdminTabContent();
+      } catch (err) { showToast(err.message, 'error'); }
     }
 
     async function deleteMsg(id) {
-      state.messages = state.messages.filter(x => x.id !== id);
-      await persistState();
-      renderAdminTabs();
-      renderAdminTabContent();
+      try {
+        await api('/api/admin', { action: 'message_delete', id }, 'admin');
+        state.messages = state.messages.filter(x => x.id !== id);
+        renderAdminTabs();
+        renderAdminTabContent();
+      } catch (err) { showToast(err.message, 'error'); }
     }
+
+    // ==================== MEMBER SELF-REGISTRATION, LOGIN & PROFILE ====================
+    function memberPhoto(m) {
+      if (m && m.photo) return m.photo;
+      const nm = (m && m.name && typeof m.name === 'object') ? (m.name.en || m.name.bn) : (m && m.name) || '';
+      const ini = nm.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'DM';
+      return makeAvatarSVG(ini, '#4f46e5', '#0ea5e9');
+    }
+
+    function renderMemberNav() {
+      const el = document.getElementById('nav-member-text');
+      if (!el) return;
+      const bn = state.lang === 'bn';
+      el.textContent = state.member ? (tVal(state.member.name).split(' ')[0] || (bn ? 'প্রোফাইল' : 'Profile')) : (bn ? 'মেম্বার লগইন' : 'Member Login');
+    }
+
+    function handleMemberNavClick() {
+      if (state.member) openMemberProfile(); else openMemberAuth('login');
+    }
+
+    let tempRegPhoto = '';
+    function openMemberAuth(tab = 'login') {
+      document.getElementById('ma-photo-preview').src = tempRegPhoto || makeAvatarSVG('DM', '#4f46e5', '#0ea5e9');
+      setMemberAuthTab(tab);
+      openModal('member-auth-modal');
+    }
+
+    function setMemberAuthTab(tab, notice) {
+      const isLogin = tab === 'login';
+      document.getElementById('ma-login-form').classList.toggle('hidden', !isLogin);
+      document.getElementById('ma-register-form').classList.toggle('hidden', isLogin);
+      document.getElementById('ma-tab-login').className = 'px-3 py-2 rounded-xl text-xs font-extrabold ' + (isLogin ? 'accent-btn shadow-sm' : 'bg-slate-100 text-slate-700');
+      document.getElementById('ma-tab-register').className = 'px-3 py-2 rounded-xl text-xs font-extrabold ' + (!isLogin ? 'accent-btn shadow-sm' : 'bg-slate-100 text-slate-700');
+      const n = document.getElementById('ma-notice');
+      n.textContent = notice || '';
+      n.classList.toggle('hidden', !notice);
+    }
+
+    async function handleRegPhoto(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      try {
+        tempRegPhoto = await compressImg(f, 400, 0.82);
+        document.getElementById('ma-photo-preview').src = tempRegPhoto;
+      } catch (_) { showToast(state.lang === 'bn' ? 'ছবিটি পড়া যায়নি' : 'Could not read that image', 'error'); }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const bn = state.lang === 'bn';
+      const pw = document.getElementById('ma-r-pass').value;
+      if (pw !== document.getElementById('ma-r-pass2').value) {
+        showToast(bn ? 'পাসওয়ার্ড দুটি মিলছে না' : 'Passwords do not match', 'error');
+        return;
+      }
+      const username = document.getElementById('ma-r-user').value.trim().toLowerCase();
+      const btn = document.getElementById('ma-r-submit');
+      btn.disabled = true;
+      try {
+        await api('/api/register', {
+          nameEn: document.getElementById('ma-r-name-en').value.trim(),
+          nameBn: document.getElementById('ma-r-name-bn').value.trim(),
+          phone: document.getElementById('ma-r-phone').value.trim(),
+          email: document.getElementById('ma-r-email').value.trim(),
+          blood: document.getElementById('ma-r-blood').value,
+          username, password: pw, photo: tempRegPhoto
+        });
+        e.target.reset();
+        tempRegPhoto = '';
+        document.getElementById('ma-photo-preview').src = makeAvatarSVG('DM', '#4f46e5', '#0ea5e9');
+        setMemberAuthTab('login', bn
+          ? 'রেজিস্ট্রেশন জমা হয়েছে! অ্যাডমিন অনুমোদন দিলে আপনি মেম্বার তালিকায় যুক্ত হবেন। এখন লগইন করে অবস্থা দেখতে পারেন।'
+          : 'Registration submitted! You will appear in the member list once an admin approves you. You can log in now to check your status.');
+        document.getElementById('ma-l-user').value = username;
+        document.getElementById('ma-l-pass').value = '';
+      } catch (err) { showToast(err.message, 'error'); }
+      finally { btn.disabled = false; }
+    }
+
+    async function handleMemberLogin(e) {
+      e.preventDefault();
+      try {
+        const r = await api('/api/login', {
+          kind: 'member',
+          username: document.getElementById('ma-l-user').value.trim(),
+          password: document.getElementById('ma-l-pass').value
+        });
+        setToken('member', r.token);
+        state.member = r.member;
+        document.getElementById('ma-login-form').reset();
+        closeModal('member-auth-modal');
+        renderMemberNav();
+        openMemberProfile();
+      } catch (err) {
+        showToast(err.status === 401 ? (state.lang === 'bn' ? 'ইউজারনেম বা পাসওয়ার্ড ভুল!' : 'Invalid username or password!') : err.message, 'error');
+      }
+    }
+
+    function memberLogout() {
+      setToken('member', '');
+      state.member = null;
+      closeModal('member-profile-modal');
+      renderMemberNav();
+      showToast(state.lang === 'bn' ? 'লগআউট সফল।' : 'Logged out.', 'info');
+    }
+
+    function renderMemberProfile() {
+      const m = state.member;
+      if (!m) return;
+      const bn = state.lang === 'bn';
+      const st = {
+        pending: { cls: 'bg-amber-100 text-amber-800 border-amber-300', icon: 'fa-hourglass-half', txt: bn ? 'অ্যাডমিন অনুমোদনের অপেক্ষায়' : 'Waiting for admin approval' },
+        approved: { cls: 'bg-emerald-100 text-emerald-800 border-emerald-300', icon: 'fa-circle-check', txt: bn ? 'অনুমোদিত — আপনি এখন সক্রিয় মেম্বার' : 'Approved — you are an active member' },
+        rejected: { cls: 'bg-rose-100 text-rose-800 border-rose-300', icon: 'fa-circle-xmark', txt: bn ? 'আবেদন অনুমোদিত হয়নি। বিস্তারিত জানতে অ্যাডমিনের সাথে যোগাযোগ করুন।' : 'Your application was not approved. Please contact an admin.' }
+      }[m.approval] || {};
+      const row = (label, val) => `<div class="flex justify-between gap-3 py-1.5 border-b border-slate-100 text-xs"><span class="text-slate-500 font-semibold">${label}</span><span class="font-bold text-slate-800 text-right">${val || '—'}</span></div>`;
+      document.getElementById('mp-body').innerHTML = `
+        <div class="flex flex-col items-center text-center gap-2">
+          <img src="${memberPhoto(m)}" class="w-20 h-20 rounded-full object-cover border-2 border-indigo-400" />
+          <h4 class="font-extrabold text-base text-slate-900">${esc(tVal(m.name))}</h4>
+          <span class="px-3 py-1 rounded-full text-[11px] font-extrabold border ${st.cls}"><i class="fa-solid ${st.icon} mr-1"></i>${st.txt}</span>
+        </div>
+        <div class="mt-4">
+          ${row(bn ? 'মেম্বার আইডি' : 'Member ID', esc(m.code))}
+          ${row(bn ? 'পদবি' : 'Role', esc(tVal(ROLE_LABELS[m.role] || m.role)))}
+          ${row(bn ? 'রক্তের গ্রুপ' : 'Blood', esc(m.blood))}
+          ${row(bn ? 'ফোন' : 'Phone', esc(toBnDigits(m.phone)))}
+          ${row(bn ? 'ইমেইল' : 'Email', esc(m.email))}
+          ${row(bn ? 'ইউজারনেম' : 'Username', '@' + esc(m.username))}
+          ${row(bn ? 'আবেদনের তারিখ' : 'Registered', esc(fmtDate(m.joined)))}
+        </div>
+        <div class="flex gap-2 mt-5">
+          ${m.approval === 'approved' ? `<button onclick="openOwnIDCard()" class="flex-1 py-2.5 rounded-xl accent-btn text-xs font-extrabold"><i class="fa-solid fa-id-card mr-1"></i>${bn ? 'আইডি কার্ড' : 'ID Card'}</button>` : ''}
+          <button onclick="memberLogout()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold"><i class="fa-solid fa-right-from-bracket mr-1"></i>${bn ? 'লগআউট' : 'Logout'}</button>
+        </div>`;
+    }
+
+    function openMemberProfile() {
+      if (!state.member) return;
+      renderMemberProfile();
+      openModal('member-profile-modal');
+      api('/api/me', undefined, 'member').then(async me => {
+        if (me.role !== 'member') return;
+        const wasApproved = state.member && state.member.approval === 'approved';
+        state.member = me.member;
+        if (me.member.approval === 'approved' && !wasApproved) { await loadPublicState(); renderEverything(); }
+        renderMemberProfile(); renderMemberNav();
+      }).catch(err => { if (err.status === 401) memberLogout(); });
+    }
+
+    function openOwnIDCard() {
+      const id = state.member && state.member.id;
+      if (!id || !state.members.find(x => x.id === id)) {
+        showToast(state.lang === 'bn' ? 'কার্ড লোড হয়নি, পেজ রিফ্রেশ করুন।' : 'Card not loaded yet — please refresh the page.', 'error');
+        return;
+      }
+      closeModal('member-profile-modal');
+      openIDCard(id);
+    }
+
 
     // ==================== BACKUP & RESTORE JSON ====================
     function exportBackupJSON() {
@@ -3137,10 +3568,17 @@
         try {
           const parsed = JSON.parse(ev.target.result);
           if (!Array.isArray(parsed.members)) throw new Error('Invalid');
-          Object.assign(state, parsed, { isAdmin: state.isAdmin });
+          showToast(state.lang === 'bn' ? 'ইমপোর্ট হচ্ছে…' : 'Importing…', 'info');
+          for (const k of ['gallery', 'events', 'notices', 'funds']) if (Array.isArray(parsed[k])) state[k] = parsed[k];
+          if (parsed.visibility) state.visibility = Object.assign(state.visibility, parsed.visibility);
+          if (parsed.branding) state.branding = Object.assign(state.branding, parsed.branding);
+          if (parsed.theme) state.theme = parsed.theme;
+          for (const g of state.gallery) g.image = await uploadImage(g.image, 'gallery');
+          state.branding.logo = await uploadImage(state.branding.logo, 'branding');
+          state.branding.coverPhoto = await uploadImage(state.branding.coverPhoto, 'branding');
           await persistState();
           renderEverything();
-          showToast(state.lang === 'bn' ? 'ব্যাকআপ রিস্টোর সফল হয়েছে!' : 'Backup restored successfully!');
+          showToast(state.lang === 'bn' ? 'ব্যাকআপ রিস্টোর সফল হয়েছে! (মেম্বার ও মেসেজ সার্ভারে আছে)' : 'Backup restored! (Members & messages live on the server and were not changed.)');
         } catch (_) {
           showToast(state.lang === 'bn' ? 'ভুল JSON ফাইল!' : 'Invalid JSON backup file.', 'error');
         }
@@ -3205,30 +3643,9 @@
 
     // ==================== BOOTSTRAP ====================
     window.onload = async function () {
-      await initDB();
-      const saved = await loadState();
-      if (saved && Array.isArray(saved.members)) {
-        state.adminPass = saved.adminPass || '1234';
-        state.lang = saved.lang || 'en';
-        state.theme = saved.theme || 'updated';
-        state.visibility = Object.assign(state.visibility, saved.visibility || {});
-        state.branding = Object.assign(state.branding, saved.branding || {});
-        state.members = saved.members;
-        state.gallery = saved.gallery || [];
-        state.events = saved.events || [];
-        state.notices = saved.notices || [];
-        state.funds = saved.funds || [];
-        state.messages = saved.messages || [];
-      } else {
-        const seed = getSeedData();
-        state.members = seed.members;
-        state.gallery = seed.gallery;
-        state.events = seed.events;
-        state.notices = seed.notices;
-        state.funds = seed.funds;
-        state.messages = seed.messages;
-        await persistState();
-      }
+      try { state.lang = localStorage.getItem('dmfc_lang') || 'en'; } catch (_) {}
+      await loadPublicState();
+      await restoreSession();
 
       // Drag & Drop for Gallery Modal
       const dz = document.getElementById('gallery-dropzone');
@@ -3244,6 +3661,8 @@
       }
 
       renderEverything();
+      renderMemberNav();
+      if (!state.backendOk) showToast('Demo mode: backend not connected (see README)', 'info');
       setInterval(updateCountdown, 1000);
     };
   </script>

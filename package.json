@@ -1,10 +1,11 @@
 {
   "name": "dont-mind-friend-circle",
-  "version": "4.0.0",
-  "description": "Don't Mind Friend Circle (Est. 26 Feb 2005) \u2014 Official Organization Portal",
+  "version": "5.0.0",
+  "description": "Don't Mind Friend Circle (Est. 26 Feb 2005) — Official Organization Portal",
   "private": true,
+  "engines": { "node": ">=18" },
   "scripts": {
-    "dev": "npx serve -s .",
-    "start": "npx serve -s ."
+    "dev": "vercel dev",
+    "start": "vercel dev"
   }
 }
