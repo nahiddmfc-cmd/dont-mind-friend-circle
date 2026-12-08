@@ -1,8 +1,16 @@
 // Shared helpers for all /api functions (files starting with "_" are not exposed as routes).
 const crypto = require('crypto');
 
-const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
-const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+// Accept any form of the project URL (with/without trailing slash, or accidentally ending in /rest/v1)
+// and reduce it to just https://<project>.supabase.co
+function normalizeSupabaseUrl(v) {
+  let u = String(v || '').trim().replace(/^["']|["']$/g, '');
+  if (!u) return '';
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  try { return new URL(u).origin; } catch (_) { return ''; }
+}
+const SB_URL = normalizeSupabaseUrl(process.env.SUPABASE_URL);
+const SB_KEY = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim().replace(/^["']|["']$/g, '');
 const SECRET = process.env.SESSION_SECRET || SB_KEY;
 const BUCKET = 'photos';
 
@@ -21,7 +29,10 @@ async function sb(path, { method = 'GET', body, headers = {} } = {}) {
     body: body === undefined ? undefined : JSON.stringify(body)
   });
   const text = await res.text();
-  if (!res.ok) throw new Error(`Supabase ${res.status}: ${text.slice(0, 300)}`);
+  if (!res.ok) {
+    if (/PGRST205|PGRST125|42P01/.test(text)) throw new Error('Database tables not found — run supabase/schema.sql in the Supabase SQL Editor, and check SUPABASE_URL is like https://xxxx.supabase.co');
+    throw new Error(`Supabase ${res.status}: ${text.slice(0, 300)}`);
+  }
   return text ? JSON.parse(text) : null;
 }
 
