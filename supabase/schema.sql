@@ -27,6 +27,12 @@ create table if not exists members (
   created_at timestamptz not null default now()
 );
 
+-- Let the server (service_role) use the tables. Newer Supabase projects do not grant this automatically.
+grant usage on schema public to service_role;
+grant all on table public.items   to service_role;
+grant all on table public.members to service_role;
+alter default privileges in schema public grant all on tables to service_role;
+
 -- Only the server (service-role key) may touch these tables; browsers never talk to Supabase directly.
 alter table items   enable row level security;
 alter table members enable row level security;
